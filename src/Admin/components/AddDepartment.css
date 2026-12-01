@@ -1,0 +1,120 @@
+/* AddDepartment.css */
+
+/* Main Container */
+.department-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background: #F7F3EE;
+  padding: 20px;
+}
+
+/* Card */
+.department-card {
+  background: #FFFDF9;
+  padding: 30px 40px;
+  border-radius: 16px;
+  border: 1px solid #E8DCCB;
+  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.08);
+  max-width: 550px;
+  width: 100%;
+}
+
+/* Title */
+.department-title {
+  margin-bottom: 25px;
+  font-size: 28px;
+  color: #8B5E3C;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Form */
+.department-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Inputs */
+.input-field,
+.textarea-field {
+  padding: 12px;
+  border: 1px solid #D8C3A5;
+  border-radius: 8px;
+  font-size: 15px;
+  width: 100%;
+  outline: none;
+  background: #FFFDF9;
+  color: #4A3426;
+  transition: 0.3s;
+}
+
+.input-field:focus,
+.textarea-field:focus {
+  border-color: #C89B3C;
+  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.15);
+}
+
+/* Textarea */
+.textarea-field {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Submit Button */
+.submit-btn {
+  background: #8B5E3C;
+  color: #FFFDF9;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #6F472B;
+}
+
+/* Success Message */
+.message-text {
+  margin-top: 15px;
+  color: #C89B3C;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Error Message */
+.error-text {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: -8px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .department-container {
+    padding: 15px;
+  }
+
+  .department-card {
+    padding: 20px;
+  }
+
+  .department-title {
+    font-size: 24px;
+  }
+
+  .input-field,
+  .textarea-field {
+    font-size: 14px;
+  }
+
+  .submit-btn {
+    font-size: 15px;
+  }
+}
