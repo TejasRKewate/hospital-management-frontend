@@ -1,205 +1,455 @@
-  *{
-    margin:0;
-    padding: 0;
-    box-sizing: border-box;
-}
-/* .background-div {
-  background:url("https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-  background-image: url("./../../assets/hospital-bg-2.jpg");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  height: 100%;
-  width: 100%;
-  display: flex;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  flex-direction: row;
-  margin: auto;
-  border-radius: 10px;
-} */
+/* ==========================================================
+   AddUser.css — full dark green theme, two columns
+   Palette: sidebar green (#064e3b) + amber accent (#f5b93a)
+   ========================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --au-bg-900: #042f24;
+  --au-bg-800: #053d2e;
+  --au-bg-700: #064e3b;
+  --au-bg-600: #0a6447;
+  --au-card:   #073f31;
+  --au-card-2: #0b4a3a;
+  --au-line:   rgba(255, 255, 255, 0.10);
+  --au-line-2: rgba(255, 255, 255, 0.18);
+  --au-accent:    #f5b93a;
+  --au-accent-dk: #d99a1e;
+  --au-text:   #ffffff;
+  --au-muted:  #a7d8c4;
+  --au-radius: 18px;
+  --au-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- PAGE: two-column grid ---------- */
 
 .background-div {
-  background-image: url("./../../assets/hospital-bg-2.jpg");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
+  gap: 28px;
+  align-items: start;
+  padding: 28px;
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  color: var(--au-text);
+  /* background:
+    radial-gradient(circle at 100% 0%, rgba(245, 185, 58, 0.12), transparent 40%),
+    linear-gradient(160deg, var(--au-bg-800) 0%, var(--au-bg-900) 100%); */
 
-  width: 100%;
-  min-height: 100vh;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+   background:
+    radial-gradient(circle at 100% 0%, rgba(245, 185, 58, 0.15), transparent 45%),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--au-bg-800) 65%, transparent) 0%,
+      color-mix(in srgb, var(--au-bg-900) 55%, transparent) 100%
+    );
 
-  padding: 30px 15px;
-  box-sizing: border-box;
+  /* Glass blur effect */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+
+  /* Glass edge highlight & depth */
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); 
+  border-radius: 15px;
 }
-.register-form {
- align-self: start;
-}
+
+/* ---------- CARDS ---------- */
 
 .form-container2 {
+  background: linear-gradient(180deg, var(--au-card-2), var(--au-card));
+  border: 1px solid var(--au-line);
+  border-radius: var(--au-radius);
+  box-shadow: var(--au-shadow);
+  overflow: hidden;
+  position: relative;
+}
+
+.form-container2 .form-title {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 20px;
-  margin: 20px auto;
-  width: 60%;
-  max-width: 800px;
-
-  background-color: #FFFDF9;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(139, 94, 60, 0.12);
-
-  height: auto;
-  overflow-y: auto;
-  max-height: 90vh;
-
-  border: 1px solid #E5D8CC;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 22px 26px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--au-text);
+  background: var(--au-bg-600);
+  border-bottom: 3px solid var(--au-accent);
 }
 
-.schedule-row select,
-.schedule-row input {
-  flex: 1;
-  min-width: 120px;
+/* Icon badge in header */
+.form-container2 .form-title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background-color: var(--au-accent);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 20px 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
-.schedule-add-btn {
-  margin-top: 10px;
-  margin-bottom: 15px;
-  width: 100%;
+.bulk-upload-card .form-title::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23064e3b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 16V4'/><path d='M7 9l5-5 5 5'/><path d='M4 20h16'/></svg>");
 }
 
-/* Mobile */
-@media (max-width: 768px) {
-  .form-container2 {
-    width: 95%;
-    padding: 15px;
-  }
+.register-from .form-title::before {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23064e3b' stroke-width='2.2' stroke-linecap='round'><circle cx='10' cy='8' r='4'/><path d='M3 21c0-3.9 3.1-7 7-7s7 3.1 7 7'/><path d='M19 8v6M16 11h6'/></svg>");
 }
 
-.form-title {
-  margin-bottom: 15px;
-  text-align: center;
-  color: #6B4F3A;
-  font-size: 1.4rem;
-  font-weight: 600;
-}
-
-/* Inputs */
-
-form input,
-form select,
-.bulk-dropdown {
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 10px;
-
-  border-radius: 8px;
-  border: 1px solid #D6C6B8;
-
-  background: #FFFDF9;
-  color: #4B3A2F;
-
-  font-size: 14px;
-  outline: none;
-}
-
-form input:focus,
-form select:focus,
-.bulk-dropdown:focus {
-  border-color: #8B5E3C;
-  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.15);
-}
-
-/* Schedule row */
-
-.schedule-row {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 10px;
-  flex-wrap: wrap;
-}
-
-/* Main Buttons */
-
-button {
-  padding: 8px 14px;
-
-  background-color: #8B5E3C;
-
-  border: none;
-  border-radius: 8px;
-
-  color: #FFFDF9;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-button:hover {
-  background-color: #6B4F3A;
-}
-
-/* Toggle Button */
-
-.toggle-btn {
-  background-color: #C89B3C;
-  color: #fff;
-}
-
-.toggle-btn:hover {
-  background-color: #B8860B;
-}
-
-/* Submit Button */
-
-.submit-btn {
-  margin-top: 15px;
-  width: 100%;
-
-  background-color: #8B5E3C;
-}
-
-.submit-btn:hover {
-  background-color: #6B4F3A;
-}
-
-/* Bulk Upload Card */
+/* ---------- LEFT: BULK UPLOAD ---------- */
 
 .bulk-upload-card {
-  margin-bottom: 25px;
+  padding-bottom: 24px;
+  position: sticky;
+  top: 20px;
 }
 
-/* Upload Box */
+.bulk-dropdown {
+  display: block;
+  width: calc(100% - 52px);
+  margin: 22px 26px 0;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--au-text);
+  background: var(--au-bg-800);
+  border: 1.5px solid var(--au-line-2);
+  border-radius: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bulk-dropdown option {
+  background: var(--au-bg-800);
+  color: var(--au-text);
+}
+
+.bulk-dropdown:focus {
+  border-color: var(--au-accent);
+  box-shadow: 0 0 0 4px rgba(245, 185, 58, 0.18);
+}
 
 .bulk-upload-box {
-  margin-top: 15px;
-  padding: 20px;
-
-  border: 1px solid #E5D8CC;
-  background: #F7F3EE;
-
-  border-radius: 10px;
+  margin: 18px 26px 0;
+  padding: 26px 20px;
   text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px dashed rgba(167, 216, 196, 0.45);
+  border-radius: 14px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.bulk-upload-box:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--au-accent);
 }
 
 .bulk-upload-box h4 {
-  margin-bottom: 15px;
-
-  color: #6B4F3A;
-  font-size: 1rem;
-  font-weight: 600;
+  margin-bottom: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--au-text);
 }
 
-/* Error */
+.bulk-upload-box input[type="file"] {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+  color: var(--au-muted);
+  margin-bottom: 14px;
+}
 
-.error-text {
-  color: #B22222;
-  font-size: 0.85rem;
-  font-weight: 500;
+.bulk-upload-box input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--au-text);
+  background: var(--au-bg-600);
+  border: 1px solid var(--au-line-2);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.upload-btn {
+  width: 100%;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--au-bg-900);
+  background: var(--au-accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 20px rgba(245, 185, 58, 0.25);
+}
+
+.upload-btn:hover:not(:disabled) {
+  background: var(--au-accent-dk);
+  transform: translateY(-1px);
+}
+
+.upload-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.bulk-upload-card::after {
+  content: "Tip: upload a CSV file to add many users at once.";
+  display: block;
+  margin: 18px 26px 0;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--au-text);
+  background: rgba(245, 185, 58, 0.12);
+  border-left: 4px solid var(--au-accent);
+  border-radius: 8px;
+}
+
+/* ---------- RIGHT: REGISTER FORM ---------- */
+
+.register-from form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+  padding: 26px;
+}
+
+.register-from form > * {
+  min-width: 0;
+}
+
+.register-from input,
+.register-from select {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--au-text);
+  background: var(--au-bg-800);
+  border: 1.5px solid var(--au-line-2);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color-scheme: dark;
+}
+
+.register-from select option {
+  background: var(--au-bg-800);
+  color: var(--au-text);
+}
+
+.register-from input::placeholder {
+  color: rgba(167, 216, 196, 0.6);
+}
+
+.register-from input:focus,
+.register-from select:focus {
+  border-color: var(--au-accent);
+  box-shadow: 0 0 0 4px rgba(245, 185, 58, 0.18);
+}
+
+/* Full-width fields */
+.register-from form > input[name="name"],
+.register-from form > input[name="email"],
+.register-from form > input[name="password"],
+.register-from form > select[name="role"],
+.register-from form > select[name="doctorType"],
+.register-from form > select[name="specialty"],
+.register-from form > select[name="department"],
+.register-from form > select[name="designation"],
+.register-from form > input[name="medicalLicenseNumber"],
+.register-from form > input[name="contactNumber"],
+.register-from form > h4,
+.register-from form > .schedule-row,
+.register-from form > .schedule-add-btn,
+.register-from form > .submit-btn {
+  grid-column: 1 / -1;
+}
+
+.register-from .error-text {
+  grid-column: 1 / -1;
+  margin-top: -10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fca5a5;
+}
+
+/* Schedule */
+.register-from h4 {
+  margin-top: 8px;
+  padding-bottom: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--au-accent);
+  border-bottom: 2px solid var(--au-line-2);
+  width: 100%;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--au-line);
+  border-radius: 12px;
+}
+
+.schedule-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--au-accent);
+  cursor: pointer;
+}
+
+.schedule-row input[type="time"],
+.schedule-row select {
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.schedule-row > button {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.18);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.schedule-row > button:hover {
+  background: rgba(220, 38, 38, 0.35);
+}
+
+.schedule-add-btn {
+  justify-self: start;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--au-bg-900);
+  background: var(--au-accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.schedule-add-btn:hover {
+  background: var(--au-accent-dk);
+}
+
+/* Submit */
+.submit-btn {
+  margin-top: 8px;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--au-bg-900);
+  background: var(--au-accent);
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(245, 185, 58, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: var(--au-accent-dk);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(245, 185, 58, 0.35);
+}
+
+/* Register another user */
+.register-from > .toggle-btn {
+  display: block;
+  margin: 26px;
+  width: calc(100% - 52px);
+  padding: 14px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--au-bg-900);
+  background: var(--au-accent);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.register-from > .toggle-btn:hover {
+  background: var(--au-accent-dk);
+}
+
+/* ---------- TOASTS ---------- */
+
+.Toastify__toast--success {
+  background: var(--au-bg-700);
+  color: var(--au-text);
+  border-left: 4px solid var(--au-accent);
+}
+
+.Toastify__toast--error {
+  background: #7f1d1d;
+  color: var(--au-text);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 1100px) {
+  .background-div {
+    grid-template-columns: 1fr;
+  }
+
+  .bulk-upload-card {
+    position: static;
+  }
+
+  .schedule-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .background-div {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .register-from form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .form-container2 .form-title {
+    padding: 18px;
+    font-size: 16px;
+  }
+
+  .bulk-dropdown,
+  .bulk-upload-box,
+  .bulk-upload-card::after {
+    margin-left: 18px;
+    margin-right: 18px;
+    width: calc(100% - 36px);
+  }
 }
