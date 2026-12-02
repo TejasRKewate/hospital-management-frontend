@@ -9,17 +9,20 @@
 
 :root {
   --primary: #087f5b;
-  --primary-dark: #066647;
+  --primary-dark: #ffff;
   --primary-light: #e5f4ee;
   --teal: #0f766e;
 
-  --sidebar-bg: #ffffff;
+  /* --sidebar-bg: #ffffff; */
+  --sidebar-bg: #066647;
   --main-bg: #f4f8f6;
   --card-bg: #ffffff;
-
-  --text-dark: #243b36;
-  --text-muted: #84928d;
-
+/* 
+  --text-dark: #243b36; */
+  
+  --text-dark: #f8f8f8;
+  /* --text-muted: #84928d; */
+--text-muted: #ffffff;
   --border: #e7eeea;
 
   --sidebar-width: 270px;
@@ -39,6 +42,7 @@ button {
 
 .hospital-layout {
   min-height: 100vh;
+  /* height: 100%; */
   width: 100%;
 }
 
@@ -452,7 +456,12 @@ button {
 .hospital-content {
   flex: 1;
   padding: 27px 30px;
-  background: var(--main-bg);
+  /* background: var(--main-bg); */
+   background-image: url("./../../assets/admin-dash-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   min-width: 0;
 }
 
