@@ -1,8 +1,4 @@
-/* ==========================================================
-   VisitRoom.css — matches LabourRoom.css / ViewSpecialty.css
-   Palette: green (#064e3b) + amber (#f5b93a)
-   Works with VisitRoom.fixed.js (classNames) — see below
-   ========================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{
   --vr-bg-900:#042f24; --vr-bg-700:#064e3b; --vr-bg-600:#0a6447;

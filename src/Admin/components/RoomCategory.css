@@ -1,0 +1,141 @@
+/* ============================================================
+   RoomCategory — Create — CarePlus Variant
+   EXACT MATCH to VisitRoomCategory / Labour Room screenshots:
+   - Header bar = dark emerald #0A4A3A + gold bottom border #F2B705
+   - Icon = gold square #F5B921
+   - Card = white, 16px radius
+   - Inputs = white, #E8ECEA border, emerald focus
+   - Submit = emerald #0F766E, Upload = gold #F5B921
+    --al-accent:#f5b93a; --al-accent-dk:#d99a1e;
+   ============================================================ */
+* { box-sizing: border-box; }
+
+.roomcat-page{
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 25px;
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(4px);
+  border-radius: 16px;
+  font-family: "Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  color: #1a2b27;
+}
+.roomcat-card{
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(6,46,38,.10);
+  border: 1px solid #eef2f0;
+}
+
+/* Header — same as Room Categories list */
+.roomcat-header{
+  display: flex; align-items: center; gap: 14px;
+  background: #0A4A3A;
+  padding: 20px 24px;
+  border-bottom: 3px solid #F2B705;
+}
+.roomcat-header-icon{
+  width: 38px; height: 38px; flex: 0 0 38px;
+  background: #F5B921; border-radius: 10px;
+  display: grid; place-items: center;
+  font-size: 20px; line-height: 1;
+}
+.roomcat-header h2{
+  margin: 0; color: #fff;
+  font-size: 20px; font-weight: 700; letter-spacing: -.01em;
+}
+.roomcat-body{ padding: 22px 24px 24px; }
+
+/* Success state */
+.roomcat-success{
+  background: #EFF6F1; padding: 25px; border-radius: 12px;
+  border: 1px solid #D9EADF; text-align: center;
+}
+.roomcat-success p{ color: #0A4A3A; font-weight: 600; font-size: 16px; margin: 0 0 16px; }
+
+/* Form */
+.roomcat-form-card{
+  background: #fff; padding: 0;
+  border-radius: 12px; border: none;
+}
+.roomcat-field{ margin-bottom: 18px; }
+.roomcat-field label{
+  display: block; margin-bottom: 6px;
+  color: #1a2b27; font-weight: 600; font-size: 14.5px;
+}
+.roomcat-field label span{ color: #D32F2F; }
+.roomcat-input, .roomcat-textarea{
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid #E8ECEA; border-radius: 10px;
+  background: #FBFDFC; color: #1a2b27;
+  font-size: 15px; font-family: inherit; outline: none;
+  transition: .2s;
+}
+.roomcat-textarea{ resize: vertical; min-height: 104px; line-height: 1.5; }
+.roomcat-input:focus, .roomcat-textarea:focus{
+  border-color: #0F766E; background: #fff;
+  box-shadow: 0 0 0 4px rgba(15,118,110,.13);
+}
+.roomcat-input::placeholder, .roomcat-textarea::placeholder{ color: #8ea09b; }
+.roomcat-error{ color: #d32f2f; margin-top: 5px; font-size: 14px; }
+.roomcat-message{
+  background: #FFF5F5; border: 1px solid #FFCCCC;
+  color: #D32F2F; padding: 12px; border-radius: 8px;
+  font-size: 14px; text-align: center; margin: 0 0 14px;
+}
+
+/* Buttons */
+.roomcat-btn-primary{
+  width: 100%; padding: 13px; border: none; cursor: pointer;
+  background: #0F766E; color: #fff; border-radius: 10px;
+  font-weight: 700; font-size: 15px;
+  box-shadow: 0 10px 20px rgba(15,118,110,.22);
+  transition: .2s;
+}
+.roomcat-btn-primary:hover{ background: #0A4A3A; transform: translateY(-1px); }
+.roomcat-btn-primary:active{ transform: translateY(0); }
+
+/* Bulk Upload — second card inside same page, like screenshot sections */
+.roomcat-bulk{
+  margin-top: 22px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #E8ECEA;
+}
+.roomcat-bulk h3{
+  color: #0A4A3A; font-size: 16px; font-weight: 700;
+  margin: 0 0 4px; display: flex; align-items: center; gap: 8px;
+}
+.roomcat-bulk h3::before{ content: "📊"; font-size: 18px; }
+.roomcat-bulk p.roomcat-hint{ margin: 0 0 14px; color: #6b7f7a; font-size: 13.5px; }
+.roomcat-file{
+  width: 100%; padding: 10px;
+  border: 1.5px dashed #CBD8D2; border-radius: 10px;
+  background: #FBFDFC; color: #1a2b27; font-size: 14px; cursor: pointer;
+}
+.roomcat-file:focus{ outline: none; border-color: #0F766E; }
+.roomcat-btn-gold{
+  margin-top: 15px; width: 100%; padding: 12px;
+  background: #F5B921; color: #0A4A3A; border: none;
+  border-radius: 10px; cursor: pointer;
+  font-weight: 700; font-size: 15px;
+  box-shadow: 0 8px 18px rgba(245,185,33,.28);
+  transition: .2s;
+}
+.roomcat-btn-gold:hover{ background: #F2B705; transform: translateY(-1px); }
+.roomcat-upload-msg{ margin-top: 15px; color: #1a2b27; font-weight: 500; font-size: 14px; }
+.roomcat-upload-errors{
+  margin-top: 15px; background: #FFF5F5;
+  border: 1px solid #F5C2C2; border-radius: 8px; padding: 12px;
+}
+.roomcat-upload-errors h4{ color: #d32f2f; margin: 0 0 8px; font-size: 14px; }
+.roomcat-upload-errors ul{ color: #d32f2f; margin: 0; padding-left: 18px; font-size: 14px; }
+
+@media (max-width: 720px){
+  .roomcat-page{ margin: 16px 12px; padding: 14px; }
+  .roomcat-body{ padding: 16px; }
+  .roomcat-header{ padding: 16px 18px; }
+  .roomcat-header h2{ font-size: 18px; }
+}
