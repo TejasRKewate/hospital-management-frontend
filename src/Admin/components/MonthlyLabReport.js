@@ -1,522 +1,665 @@
+// import React, { useEffect, useRef, useState } from "react";
+// import axios from "axios";
+
+// const MonthlyLabReport = () => {
+//   const [reports, setReports] = useState([]);
+//   const [totalTests, setTotalTests] = useState(0);
+
+//   const [startDate, setStartDate] = useState("");
+//   const [endDate, setEndDate] = useState("");
+//   const [totalPayment, setTotalPayment] = useState(0);
+//   const BASE_URL = process.env.REACT_APP_BASE_URL;
+
+//   const printRef = useRef();
+
+//   const fetchReport = async () => {
+
+//   // ✅ VALIDATION
+//   if (!startDate || !endDate) {
+//     alert("Please select Start Date and End Date");
+//     return;
+//   }
+
+//   try {
+//     const token = localStorage.getItem("jwt");
+
+//     const res = await axios.get(
+//       `${BASE_URL}/api/reports/monthly-lab-report`,
+//       {
+//         params: {
+//           startDate,
+//           endDate,
+//         },
+//         headers: {
+//           Authorization: `Bearer ${token}`,
+//         },
+//       }
+//     );
+
+//     const reportData = res.data?.reports || [];
+
+//     setReports(reportData);
+
+//     setTotalTests(res.data?.totalTests || 0);
+
+//     // ✅ TOTAL PAYMENT CALCULATION
+//     const total = reportData.reduce((sum, item) => {
+//       return sum + (Number(item.payment?.amount) || 0);
+//     }, 0);
+
+//     setTotalPayment(total);
+
+//   } catch (err) {
+//     console.error("Monthly Lab Report Error:", err);
+
+//     setReports([]);
+//     setTotalTests(0);
+//     setTotalPayment(0);
+//   }
+// };
+
+
+//   const handlePrint = () => {
+//     const printContents = printRef.current.innerHTML;
+
+//     const win = window.open("", "", "width=1200,height=800");
+
+//     win.document.write(`
+//       <html>
+//         <head>
+//           <title>Monthly Lab Report</title>
+
+//           <style>
+//             body{
+//               font-family: Arial, sans-serif;
+//               padding:20px;
+//               color:#000;
+//             }
+
+//             .report-container{
+//               width:100%;
+//             }
+
+//             .header{
+//               text-align:center;
+//               border-bottom:3px solid #000;
+//               padding-bottom:10px;
+//               margin-bottom:20px;
+//             }
+
+//             .hospital-title{
+//               font-size:24px;
+//               font-weight:bold;
+//             }
+
+//             .hospital-sub{
+//               font-size:13px;
+//               margin-top:4px;
+//             }
+
+//             .report-title{
+//               font-size:20px;
+//               margin-top:10px;
+//               font-weight:bold;
+//             }
+
+//             .date-row{
+//               display:flex;
+//               justify-content:space-between;
+//               margin:20px 0;
+//               font-size:14px;
+//               flex-wrap:wrap;
+//               gap:10px;
+//             }
+
+//           table{
+//   width:100%;
+//   border-collapse:collapse;
+//   table-layout:auto;
+//   margin-top:15px;
+// }
+
+// th,td{
+//   border:1px solid #000;
+//   padding:8px;
+//   font-size:11px;
+//   text-align:left;
+//   word-break:break-word;
+// }
+
+// th{
+//   background:#f0f0f0 !important;
+//   -webkit-print-color-adjust: exact;
+// }
+
+//             .footer{
+//               margin-top:50px;
+//               display:flex;
+//               justify-content:space-between;
+//             }
+
+//             @page{
+//               size:A4;
+//               margin:15mm;
+//             }
+
+//             @media print{
+
+
+//               body{
+//                 margin:0;
+//                  zoom:0.85;
+//               }
+
+//               table{
+//                 page-break-inside:auto;
+//                  width:100%;
+//               }
+
+//               tr{
+//                 page-break-inside:avoid;
+//                 page-break-after:auto;
+//               }
+//             }
+//           </style>
+//         </head>
+
+//         <body>
+
+//           <div class="report-container">
+
+//             <div class="header">
+
+//               <div class="hospital-title">
+//                 Dr. M.I. Jamkhanawala Tibbia Medical College
+//               </div>
+
+//               <div class="hospital-sub">
+//                 Haji Abdul Razzak Kalsekar Tibbia Hospital
+//               </div>
+
+//               <div class="hospital-sub">
+//                 Anjuman-I-Islam Complex, Versova, Mumbai
+//               </div>
+
+//               <div class="report-title">
+//                 MONTHLY LAB REPORT
+//               </div>
+
+//             </div>
+
+//             <div class="date-row">
+
+//               <div>
+//                 <b>From:</b> ${startDate || "All"}
+//               </div>
+
+//               <div>
+//                 <b>To:</b> ${endDate || "All"}
+//               </div>
+
+//               <div>
+//                 <b>Printed:</b>
+//                 ${new Date().toLocaleString()}
+//               </div>
+
+//             </div>
+
+//             ${printContents}
+
+//             <div class="footer">
+
+//               <div>
+//                 Generated by Hospital Management System
+//               </div>
+
+//               <div>
+//                 ______________________ <br/>
+//                 Authorized Sign
+//               </div>
+
+//             </div>
+
+//           </div>
+
+//         </body>
+
+//         <script>
+//           window.onload = function(){
+//             window.print();
+//             window.close();
+//           }
+//         </script>
+
+//       </html>
+//     `);
+
+//     win.document.close();
+//   };
+
+//   return (
+//     <div
+//       style={{
+//         padding: "20px",
+//         // background: "#f4f6f9",
+//         background: "#F7F3EE",
+//         minHeight: "100vh",
+//       }}
+//     >
+//       <div
+//         style={{
+//           // background: "#fff",
+
+//           background: "#FFFDF9",
+//           padding: "20px",
+//           borderRadius: "10px",
+//           // boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+
+//           boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+//         }}
+//       >
+//         <h2
+//           style={{
+//             marginBottom: "20px",
+//             // color: "#1e293b",
+//             color: "#6B4F3A",
+//           }}
+//         >
+//           🧪 Monthly Lab Report
+//         </h2>
+
+//         <div
+//           style={{
+//             display: "flex",
+//             gap: "10px",
+//             flexWrap: "wrap",
+//             marginBottom: "20px",
+//             alignItems: "center",
+//           }}
+//         >
+//           <input
+//             type="date"
+//             value={startDate}
+//             onChange={(e) => setStartDate(e.target.value)}
+//             style={{
+//               padding: "10px",
+//               borderRadius: "6px",
+//               // border: "1px solid #ccc",
+//               border: "1px solid #D6C6B8",
+//             }}
+//           />
+
+//           <input
+//             type="date"
+//             value={endDate}
+//             onChange={(e) => setEndDate(e.target.value)}
+//             style={{
+//               padding: "10px",
+//               borderRadius: "6px",
+//               border: "1px solid #ccc",
+//             }}
+//           />
+
+//           <button
+//             onClick={fetchReport}
+//             style={{
+//               padding: "10px 20px",
+//               border: "none",
+//               // background: "#2563eb",
+//               background: "#8B5E3C",
+//               color: "#fff",
+//               borderRadius: "6px",
+//               cursor: "pointer",
+//               fontWeight: "bold",
+//             }}
+//           >
+//             Search
+//           </button>
+
+//           <button
+//             onClick={handlePrint}
+//             style={{
+//               padding: "10px 20px",
+//               border: "none",
+//               // background: "#16a34a",
+//               background: "#C89B3C",
+//               color: "#fff",
+//               borderRadius: "6px",
+//               cursor: "pointer",
+//               fontWeight: "bold",
+//             }}
+//           >
+//             Print Report
+//           </button>
+//         </div>
+
+//       <div
+//   style={{
+//     marginBottom: "15px",
+//     display: "flex",
+//     gap: "30px",
+//     flexWrap: "wrap",
+//     fontSize: "18px",
+//     fontWeight: "bold",
+//     // color: "#0f172a",
+
+// color: "#6B4F3A",  }}
+// >
+//   <div>
+//     Total Tests: {totalTests}
+//   </div>
+
+//   <div>
+//     Total Payment: ₹ {totalPayment}
+//   </div>
+// </div>
+
+//         <div
+//           ref={printRef}
+//           style={{
+//             overflowX: "auto",
+//           }}
+//         >
+//           <table
+//             style={{
+//               width: "100%",
+//               borderCollapse: "collapse",
+//               minWidth: "900px",
+//             }}
+//           >
+//           <thead>
+//   {/* <tr
+//     style={{
+//       background: "#1e293b",
+//       color: "#fff",
+//     }}
+//   > */}
+
+//   <tr
+//   style={{
+//     background: "#8B5E3C",
+//     color: "#FFFDF9",
+//   }}
+// >
+//     <th style={thStyle}>Sr No</th>
+//     <th style={thStyle}>Date</th>
+//     <th style={thStyle}>Patient ID</th>
+//     <th style={thStyle}>Patient Name</th>
+//     <th style={thStyle}>Test Type</th>
+//     <th style={thStyle}>Payment Amount</th>
+//     <th style={thStyle}>Payment Status</th>
+//     <th style={thStyle}>Priority</th>
+//     <th style={thStyle}>Status</th>
+//     <th style={thStyle}>Technician</th>
+//   </tr>
+// </thead>
+
+// <tbody>
+//   {reports.length > 0 ? (
+//     reports.map((r, index) => (
+//       <tr
+//         key={r._id || index}
+//         style={{
+//           background:
+//             // index % 2 === 0 ? "#fff" : "#f8fafc",
+
+//             index % 2 === 0 ? "#FFFDF9" : "#F5EEE6"
+//         }}
+//       >
+//                 <td style={tdStyle}>
+//           {index + 1}
+//         </td>
+
+//         {/* DATE */}
+//         <td style={tdStyle}>
+//           {r.date
+//             ? new Date(r.date).toLocaleDateString()
+//             : "N/A"}
+//         </td>
+
+//         {/* PATIENT ID */}
+//         <td style={tdStyle}>
+//           {r.patientId?.patientId || "N/A"}
+//         </td>
+
+//         {/* PATIENT NAME */}
+//         <td style={tdStyle}>
+//           {r.patientId?.fullName || "N/A"}
+//         </td>
+
+//         {/* TEST TYPE */}
+//         <td style={tdStyle}>
+//           {r.testType || "N/A"}
+//         </td>
+
+//         {/* PAYMENT AMOUNT */}
+//         <td style={tdStyle}>
+//           ₹ {r.payment?.amount || 0}
+//         </td>
+
+//         {/* PAYMENT STATUS */}
+//         <td
+//           style={{
+//             ...tdStyle,
+//             color:
+//               r.payment?.status === "Paid"
+//                 // ? "green"
+//                 ? "#6B8E23"
+//                 : "#B22222",
+//                 // : "red",
+//             fontWeight: "bold",
+//           }}
+//         >
+//           {r.payment?.status || "Pending"}
+//         </td>
+
+//         {/* PRIORITY */}
+//         <td style={tdStyle}>
+//           {r.priority || "N/A"}
+//         </td>
+
+//         {/* STATUS */}
+//         <td style={tdStyle}>
+//           {r.status || "N/A"}
+//         </td>
+
+//         {/* TECHNICIAN */}
+//         <td style={tdStyle}>
+//           {r.labTechnician?.userId?.name || "N/A"}
+//         </td>
+//       </tr>
+//     ))
+//   ) : (
+//     <tr>
+//       <td
+//         colSpan="9"
+//         style={{
+//           textAlign: "center",
+//           padding: "20px",
+//           border: "1px solid #ddd",
+//         }}
+//       >
+//         No Reports Found
+//       </td>
+//     </tr>
+//   )}
+// </tbody>
+//           </table>
+//         </div>
+//       </div>
+//     </div>
+//   );
+// };
+
+// // const thStyle = {
+// //   padding: "12px",
+// //   border: "1px solid #ddd",
+// //   textAlign: "left",
+// //   fontSize: "14px",
+// // };
+
+// const thStyle = {
+//   padding: "12px",
+//   border: "1px solid #D6C6B8",
+//   textAlign: "left",
+//   fontSize: "14px",
+//   color: "#FFFDF9",
+// };
+
+
+// const tdStyle = {
+//   padding: "10px",
+//   border: "1px solid #E5D8CC",
+//   fontSize: "13px",
+//   color: "#4B3A2F",
+// };
+// // const tdStyle = {
+// //   padding: "10px",
+// //   border: "1px solid #ddd",
+// //   fontSize: "13px",
+// // };
+
+// export default MonthlyLabReport;
+
+
 import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
+import "./MonthlyLabReport.css";
 
 const MonthlyLabReport = () => {
   const [reports, setReports] = useState([]);
   const [totalTests, setTotalTests] = useState(0);
-
   const [startDate, setStartDate] = useState("");
   const [endDate, setEndDate] = useState("");
   const [totalPayment, setTotalPayment] = useState(0);
   const BASE_URL = process.env.REACT_APP_BASE_URL;
-
   const printRef = useRef();
 
   const fetchReport = async () => {
+    if (!startDate || !endDate) {
+      alert("Please select Start Date and End Date");
+      return;
+    }
+    try {
+      const token = localStorage.getItem("jwt");
+      const res = await axios.get(`${BASE_URL}/api/reports/monthly-lab-report`, {
+        params: { startDate, endDate },
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const reportData = res.data?.reports || [];
+      setReports(reportData);
+      setTotalTests(res.data?.totalTests || 0);
+      const total = reportData.reduce((sum, item) => sum + (Number(item.payment?.amount) || 0), 0);
+      setTotalPayment(total);
+    } catch (err) {
+      console.error("Monthly Lab Report Error:", err);
+      setReports([]); setTotalTests(0); setTotalPayment(0);
+    }
+  };
 
-  // ✅ VALIDATION
-  if (!startDate || !endDate) {
-    alert("Please select Start Date and End Date");
-    return;
-  }
-
-  try {
-    const token = localStorage.getItem("jwt");
-
-    const res = await axios.get(
-      `${BASE_URL}/api/reports/monthly-lab-report`,
-      {
-        params: {
-          startDate,
-          endDate,
-        },
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }
-    );
-
-    const reportData = res.data?.reports || [];
-
-    setReports(reportData);
-
-    setTotalTests(res.data?.totalTests || 0);
-
-    // ✅ TOTAL PAYMENT CALCULATION
-    const total = reportData.reduce((sum, item) => {
-      return sum + (Number(item.payment?.amount) || 0);
-    }, 0);
-
-    setTotalPayment(total);
-
-  } catch (err) {
-    console.error("Monthly Lab Report Error:", err);
-
-    setReports([]);
-    setTotalTests(0);
-    setTotalPayment(0);
-  }
-};
-
- 
   const handlePrint = () => {
     const printContents = printRef.current.innerHTML;
-
     const win = window.open("", "", "width=1200,height=800");
-
     win.document.write(`
-      <html>
-        <head>
-          <title>Monthly Lab Report</title>
-
-          <style>
-            body{
-              font-family: Arial, sans-serif;
-              padding:20px;
-              color:#000;
-            }
-
-            .report-container{
-              width:100%;
-            }
-
-            .header{
-              text-align:center;
-              border-bottom:3px solid #000;
-              padding-bottom:10px;
-              margin-bottom:20px;
-            }
-
-            .hospital-title{
-              font-size:24px;
-              font-weight:bold;
-            }
-
-            .hospital-sub{
-              font-size:13px;
-              margin-top:4px;
-            }
-
-            .report-title{
-              font-size:20px;
-              margin-top:10px;
-              font-weight:bold;
-            }
-
-            .date-row{
-              display:flex;
-              justify-content:space-between;
-              margin:20px 0;
-              font-size:14px;
-              flex-wrap:wrap;
-              gap:10px;
-            }
-
-          table{
-  width:100%;
-  border-collapse:collapse;
-  table-layout:auto;
-  margin-top:15px;
-}
-
-th,td{
-  border:1px solid #000;
-  padding:8px;
-  font-size:11px;
-  text-align:left;
-  word-break:break-word;
-}
-
-th{
-  background:#f0f0f0 !important;
-  -webkit-print-color-adjust: exact;
-}
-
-            .footer{
-              margin-top:50px;
-              display:flex;
-              justify-content:space-between;
-            }
-
-            @page{
-              size:A4;
-              margin:15mm;
-            }
-
-            @media print{
-           
- 
-              body{
-                margin:0;
-                 zoom:0.85;
-              }
-
-              table{
-                page-break-inside:auto;
-                 width:100%;
-              }
-
-              tr{
-                page-break-inside:avoid;
-                page-break-after:auto;
-              }
-            }
-          </style>
-        </head>
-
-        <body>
-
-          <div class="report-container">
-
-            <div class="header">
-
-              <div class="hospital-title">
-                Dr. M.I. Jamkhanawala Tibbia Medical College
-              </div>
-
-              <div class="hospital-sub">
-                Haji Abdul Razzak Kalsekar Tibbia Hospital
-              </div>
-
-              <div class="hospital-sub">
-                Anjuman-I-Islam Complex, Versova, Mumbai
-              </div>
-
-              <div class="report-title">
-                MONTHLY LAB REPORT
-              </div>
-
-            </div>
-
-            <div class="date-row">
-
-              <div>
-                <b>From:</b> ${startDate || "All"}
-              </div>
-
-              <div>
-                <b>To:</b> ${endDate || "All"}
-              </div>
-
-              <div>
-                <b>Printed:</b>
-                ${new Date().toLocaleString()}
-              </div>
-
-            </div>
-
-            ${printContents}
-
-            <div class="footer">
-
-              <div>
-                Generated by Hospital Management System
-              </div>
-
-              <div>
-                ______________________ <br/>
-                Authorized Sign
-              </div>
-
-            </div>
-
+      <html><head><title>Monthly Lab Report</title>
+        <style>
+          body{font-family:Arial,sans-serif;padding:20px;color:#000}
+          .header{text-align:center;border-bottom:3px solid #000;padding-bottom:10px;margin-bottom:20px}
+          .hospital-title{font-size:24px;font-weight:bold}
+          .hospital-sub{font-size:13px;margin-top:4px}
+          .report-title{font-size:20px;margin-top:10px;font-weight:bold}
+          .date-row{display:flex;justify-content:space-between;margin:20px 0;font-size:14px;flex-wrap:wrap;gap:10px}
+          table{width:100%;border-collapse:collapse;margin-top:15px}
+          th,td{border:1px solid #000;padding:8px;font-size:11px;text-align:left;word-break:break-word}
+          th{background:#f0f0f0!important;-webkit-print-color-adjust:exact}
+          .footer{margin-top:50px;display:flex;justify-content:space-between}
+          @page{size:A4;margin:15mm}
+          @media print{body{margin:0;zoom:.85} table{page-break-inside:auto;width:100%} tr{page-break-inside:avoid;page-break-after:auto}}
+        </style></head>
+        <body><div class="report-container">
+          <div class="header">
+            <div class="hospital-title">Dr. M.I. Jamkhanawala Tibbia Medical College</div>
+            <div class="hospital-sub">Haji Abdul Razzak Kalsekar Tibbia Hospital</div>
+            <div class="hospital-sub">Anjuman-I-Islam Complex, Versova, Mumbai</div>
+            <div class="report-title">MONTHLY LAB REPORT</div>
           </div>
-
-        </body>
-
-        <script>
-          window.onload = function(){
-            window.print();
-            window.close();
-          }
-        </script>
-
-      </html>
+          <div class="date-row">
+            <div><b>From:</b> ${startDate || "All"}</div>
+            <div><b>To:</b> ${endDate || "All"}</div>
+            <div><b>Printed:</b> ${new Date().toLocaleString()}</div>
+          </div>
+          ${printContents}
+          <div class="footer"><div>Generated by Hospital Management System</div><div>______________________ <br/>Authorized Sign</div></div>
+        </div></body><script>window.onload=function(){window.print();window.close();}</script></html>
     `);
-
     win.document.close();
   };
 
+  const paymentClass = (s) => {
+    const v = (s || "Pending").toLowerCase();
+    if (v === "paid") return "lab-pill lab-pill-paid";
+    if (v === "pending") return "lab-pill lab-pill-pending";
+    return "lab-pill lab-pill-unpaid";
+  };
+  const priorityClass = (p) => {
+    const v = (p || "").toLowerCase();
+    if (v === "high" || v === "urgent") return "lab-pill lab-pill-high";
+    if (v === "low") return "lab-pill lab-pill-low";
+    return "lab-pill lab-pill-normal";
+  };
+
   return (
-    <div
-      style={{
-        padding: "20px",
-        // background: "#f4f6f9",
-        background: "#F7F3EE",
-        minHeight: "100vh",
-      }}
-    >
-      <div
-        style={{
-          // background: "#fff",
-
-          background: "#FFFDF9",
-          padding: "20px",
-          borderRadius: "10px",
-          // boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-
-          boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-        }}
-      >
-        <h2
-          style={{
-            marginBottom: "20px",
-            // color: "#1e293b",
-            color: "#6B4F3A",
-          }}
-        >
-          🧪 Monthly Lab Report
-        </h2>
-
-        <div
-          style={{
-            display: "flex",
-            gap: "10px",
-            flexWrap: "wrap",
-            marginBottom: "20px",
-            alignItems: "center",
-          }}
-        >
-          <input
-            type="date"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            style={{
-              padding: "10px",
-              borderRadius: "6px",
-              // border: "1px solid #ccc",
-              border: "1px solid #D6C6B8",
-            }}
-          />
-
-          <input
-            type="date"
-            value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            style={{
-              padding: "10px",
-              borderRadius: "6px",
-              border: "1px solid #ccc",
-            }}
-          />
-
-          <button
-            onClick={fetchReport}
-            style={{
-              padding: "10px 20px",
-              border: "none",
-              // background: "#2563eb",
-              background: "#8B5E3C",
-              color: "#fff",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-            }}
-          >
-            Search
-          </button>
-
-          <button
-            onClick={handlePrint}
-            style={{
-              padding: "10px 20px",
-              border: "none",
-              // background: "#16a34a",
-              background: "#C89B3C",
-              color: "#fff",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-            }}
-          >
-            Print Report
-          </button>
+    <div className="lab-page">
+      <div className="lab-card">
+        <div className="lab-header">
+          <span className="lab-header-icon">🧪</span>
+          <h2>Monthly Lab Report</h2>
         </div>
+        <div className="lab-body">
+          <div className="lab-filters">
+            <input type="date" value={ startDate } onChange={ (e) => setStartDate(e.target.value) } className="lab-input" />
+            <input type="date" value={ endDate } onChange={ (e) => setEndDate(e.target.value) } className="lab-input" />
+            <button onClick={ fetchReport } className="lab-btn-search">Search</button>
+            <button onClick={ handlePrint } className="lab-btn-print">Print Report</button>
+          </div>
 
-      <div
-  style={{
-    marginBottom: "15px",
-    display: "flex",
-    gap: "30px",
-    flexWrap: "wrap",
-    fontSize: "18px",
-    fontWeight: "bold",
-    // color: "#0f172a",
+          <div className="lab-summary">
+            <div>Total Tests: <span>{ totalTests }</span></div>
+            <div>Total Payment: <span>₹ { totalPayment }</span></div>
+          </div>
 
-color: "#6B4F3A",  }}
->
-  <div>
-    Total Tests: {totalTests}
-  </div>
-
-  <div>
-    Total Payment: ₹ {totalPayment}
-  </div>
-</div>
-
-        <div
-          ref={printRef}
-          style={{
-            overflowX: "auto",
-          }}
-        >
-          <table
-            style={{
-              width: "100%",
-              borderCollapse: "collapse",
-              minWidth: "900px",
-            }}
-          >
-          <thead>
-  {/* <tr
-    style={{
-      background: "#1e293b",
-      color: "#fff",
-    }}
-  > */}
-
-  <tr
-  style={{
-    background: "#8B5E3C",
-    color: "#FFFDF9",
-  }}
->
-    <th style={thStyle}>Sr No</th>
-    <th style={thStyle}>Date</th>
-    <th style={thStyle}>Patient ID</th>
-    <th style={thStyle}>Patient Name</th>
-    <th style={thStyle}>Test Type</th>
-    <th style={thStyle}>Payment Amount</th>
-    <th style={thStyle}>Payment Status</th>
-    <th style={thStyle}>Priority</th>
-    <th style={thStyle}>Status</th>
-    <th style={thStyle}>Technician</th>
-  </tr>
-</thead>
-
-<tbody>
-  {reports.length > 0 ? (
-    reports.map((r, index) => (
-      <tr
-        key={r._id || index}
-        style={{
-          background:
-            // index % 2 === 0 ? "#fff" : "#f8fafc",
-
-            index % 2 === 0 ? "#FFFDF9" : "#F5EEE6"
-        }}
-      >
-                <td style={tdStyle}>
-          {index + 1}
-        </td>
-
-        {/* DATE */}
-        <td style={tdStyle}>
-          {r.date
-            ? new Date(r.date).toLocaleDateString()
-            : "N/A"}
-        </td>
-
-        {/* PATIENT ID */}
-        <td style={tdStyle}>
-          {r.patientId?.patientId || "N/A"}
-        </td>
-
-        {/* PATIENT NAME */}
-        <td style={tdStyle}>
-          {r.patientId?.fullName || "N/A"}
-        </td>
-
-        {/* TEST TYPE */}
-        <td style={tdStyle}>
-          {r.testType || "N/A"}
-        </td>
-
-        {/* PAYMENT AMOUNT */}
-        <td style={tdStyle}>
-          ₹ {r.payment?.amount || 0}
-        </td>
-
-        {/* PAYMENT STATUS */}
-        <td
-          style={{
-            ...tdStyle,
-            color:
-              r.payment?.status === "Paid"
-                // ? "green"
-                ? "#6B8E23"
-                : "#B22222",
-                // : "red",
-            fontWeight: "bold",
-          }}
-        >
-          {r.payment?.status || "Pending"}
-        </td>
-
-        {/* PRIORITY */}
-        <td style={tdStyle}>
-          {r.priority || "N/A"}
-        </td>
-
-        {/* STATUS */}
-        <td style={tdStyle}>
-          {r.status || "N/A"}
-        </td>
-
-        {/* TECHNICIAN */}
-        <td style={tdStyle}>
-          {r.labTechnician?.userId?.name || "N/A"}
-        </td>
-      </tr>
-    ))
-  ) : (
-    <tr>
-      <td
-        colSpan="9"
-        style={{
-          textAlign: "center",
-          padding: "20px",
-          border: "1px solid #ddd",
-        }}
-      >
-        No Reports Found
-      </td>
-    </tr>
-  )}
-</tbody>
-          </table>
+          <div ref={ printRef } className="lab-table-wrap">
+            <table className="lab-table">
+              <thead>
+                <tr>
+                  <th>Sr No</th><th>Date</th><th>Patient ID</th><th>Patient Name</th><th>Test Type</th>
+                  <th>Payment Amount</th><th>Payment Status</th><th>Priority</th><th>Status</th><th>Technician</th>
+                </tr>
+              </thead>
+              <tbody>
+                { reports.length > 0 ? reports.map((r, index) => (
+                  <tr key={ r._id || index }>
+                    <td>{ index + 1 }</td>
+                    <td>{ r.date ? new Date(r.date).toLocaleDateString() : "N/A" }</td>
+                    <td>{ r.patientId?.patientId || "N/A" }</td>
+                    <td>{ r.patientId?.fullName || "N/A" }</td>
+                    <td>{ r.testType || "N/A" }</td>
+                    <td>₹ { r.payment?.amount || 0 }</td>
+                    <td><span className={ paymentClass(r.payment?.status) }>{ r.payment?.status || "Pending" }</span></td>
+                    <td><span className={ priorityClass(r.priority) }>{ r.priority || "N/A" }</span></td>
+                    <td>{ r.status || "N/A" }</td>
+                    <td>{ r.labTechnician?.userId?.name || "N/A" }</td>
+                  </tr>
+                )) : (
+                  <tr><td colSpan="10">No Reports Found</td></tr>
+                ) }
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   );
 };
-
-// const thStyle = {
-//   padding: "12px",
-//   border: "1px solid #ddd",
-//   textAlign: "left",
-//   fontSize: "14px",
-// };
-
-const thStyle = {
-  padding: "12px",
-  border: "1px solid #D6C6B8",
-  textAlign: "left",
-  fontSize: "14px",
-  color: "#FFFDF9",
-};
-
-
-const tdStyle = {
-  padding: "10px",
-  border: "1px solid #E5D8CC",
-  fontSize: "13px",
-  color: "#4B3A2F",
-};
-// const tdStyle = {
-//   padding: "10px",
-//   border: "1px solid #ddd",
-//   fontSize: "13px",
-// };
 
 export default MonthlyLabReport;

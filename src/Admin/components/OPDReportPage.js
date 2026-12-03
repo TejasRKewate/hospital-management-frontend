@@ -1,5 +1,5 @@
 
-// OPDReportPage.js
+
 
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
@@ -23,10 +23,10 @@ const OPDReportPage = () => {
 
 
   const [billingSummary, setBillingSummary] =
-  useState(null);
+    useState(null);
 
-const [paymentRecon, setPaymentRecon] =
-  useState(null);
+  const [paymentRecon, setPaymentRecon] =
+    useState(null);
 
 
 
@@ -130,44 +130,44 @@ const [paymentRecon, setPaymentRecon] =
       }
 
 
-       //Billing Summary
+      //Billing Summary
 
       if (
-  reportType === 'billing' ||
-  reportType === 'all'
-) {
-  const res = await axios.get(
-    `${BASE_URL}/api/reports/billing-summary`,
-    {
-      params,
-      headers
-    }
-  );
+        reportType === 'billing' ||
+        reportType === 'all'
+      ) {
+        const res = await axios.get(
+          `${BASE_URL}/api/reports/billing-summary`,
+          {
+            params,
+            headers
+          }
+        );
 
-  setBillingSummary(
-    res.data || null
-  );
-}
+        setBillingSummary(
+          res.data || null
+        );
+      }
 
 
-    //Payment Reconciliation
+      //Payment Reconciliation
 
-if (
-  reportType === 'payment' ||
-  reportType === 'all'
-) {
-  const res = await axios.get(
-    `${BASE_URL}/api/reports/payment-reconciliation`,
-    {
-      params,
-      headers
-    }
-  );
+      if (
+        reportType === 'payment' ||
+        reportType === 'all'
+      ) {
+        const res = await axios.get(
+          `${BASE_URL}/api/reports/payment-reconciliation`,
+          {
+            params,
+            headers
+          }
+        );
 
-  setPaymentRecon(
-    res.data || null
-  );
-}
+        setPaymentRecon(
+          res.data || null
+        );
+      }
 
 
 
@@ -239,11 +239,11 @@ if (
 
 
   const handlePrint = () => {
-  const printContents = printRef.current.innerHTML;
+    const printContents = printRef.current.innerHTML;
 
-  const win = window.open('', '', 'width=1200,height=800');
+    const win = window.open('', '', 'width=1200,height=800');
 
-  win.document.write(`
+    win.document.write(`
     <html>
       <head>
         <title>OPD Reports</title>
@@ -399,8 +399,8 @@ if (
     </html>
   `);
 
-  win.document.close();
-};
+    win.document.close();
+  };
   return (
     <div className="opd-report-container">
 
@@ -408,7 +408,7 @@ if (
         📋 OPD Report Dashboard
       </h2>
 
-      {/* FILTERS */}
+      {/* FILTERS */ }
 
       <div className="opd-form-grid">
 
@@ -418,8 +418,8 @@ if (
           <input
             type="date"
             className="opd-form-input"
-            value={startDate}
-            onChange={(e) =>
+            value={ startDate }
+            onChange={ (e) =>
               setStartDate(e.target.value)
             }
           />
@@ -431,8 +431,8 @@ if (
           <input
             type="date"
             className="opd-form-input"
-            value={endDate}
-            onChange={(e) =>
+            value={ endDate }
+            onChange={ (e) =>
               setEndDate(e.target.value)
             }
           />
@@ -443,21 +443,21 @@ if (
 
           <select
             className="opd-form-input"
-            value={departmentId}
-            onChange={(e) =>
+            value={ departmentId }
+            onChange={ (e) =>
               setDepartmentId(e.target.value)
             }
           >
             <option value="">All</option>
 
-            {departments.map((dep) => (
+            { departments.map((dep) => (
               <option
-                key={dep._id}
-                value={dep._id}
+                key={ dep._id }
+                value={ dep._id }
               >
-                {dep.name}
+                { dep.name }
               </option>
-            ))}
+            )) }
           </select>
         </label>
 
@@ -466,8 +466,8 @@ if (
 
           <select
             className="opd-form-input"
-            value={reportType}
-            onChange={(e) =>
+            value={ reportType }
+            onChange={ (e) =>
               setReportType(e.target.value)
             }
           >
@@ -497,118 +497,118 @@ if (
 
 
             <option value="billing">
-  Billing Summary
-</option>
+              Billing Summary
+            </option>
 
-<option value="payment">
-  Payment Reconciliation
-</option>
+            <option value="payment">
+              Payment Reconciliation
+            </option>
           </select>
         </label>
 
       </div>
 
-      {/* BUTTONS */}
+      {/* BUTTONS */ }
 
       <div className="button-row">
 
         <button
           className="fetch-btn"
-          onClick={handleFetchReports}
+          onClick={ handleFetchReports }
         >
           Fetch Reports
         </button>
 
-        {hasFetched && (
+        { hasFetched && (
           <button
             className="print-btn"
-            onClick={handlePrint}
+            onClick={ handlePrint }
           >
             🖨 Print Reports
           </button>
-        )}
+        ) }
       </div>
 
-      {/* REPORT AREA */}
+      {/* REPORT AREA */ }
 
-      <div ref={printRef}>
+      <div ref={ printRef }>
 
-        {/* CENTRAL */}
+        {/* CENTRAL */ }
 
-        {(reportType === 'central' ||
+        { (reportType === 'central' ||
           reportType === 'all') &&
           hasFetched && (
             <>
               <h3>
                 Central OPD Register
               </h3>
-<div className="table-wrapper">
+              <div className="table-wrapper">
 
-              <table className="opd-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Patient</th>
-                    <th>Doctor</th>
-                    <th>Department</th>
-                    <th>Diagnosis</th>
-                    <th>Payment</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {centralData.length === 0 ? (
+                <table className="opd-table">
+                  <thead>
                     <tr>
-                      <td colSpan="6">
-                        No data found
-                      </td>
+                      <th>Date</th>
+                      <th>Patient</th>
+                      <th>Doctor</th>
+                      <th>Department</th>
+                      <th>Diagnosis</th>
+                      <th>Payment</th>
                     </tr>
-                  ) : (
-                    centralData.map((c, i) => (
-                      <tr key={i}>
-                        <td>
-                          {new Date(
-                            c.consultationDateTime
-                          ).toLocaleString()}
+                  </thead>
+
+                  <tbody>
+                    { centralData.length === 0 ? (
+                      <tr>
+                        <td colSpan="6">
+                          No data found
                         </td>
-
-                        <td>
-                          {c.patientId?.fullName ||
-                            'N/A'}
-                        </td>
-
-                        <td>
-                          {c.doctorId?.userId?.name ||
-                            'N/A'}
-                        </td>
-
-                        <td>
-                          {c.doctorId?.specialty
-                            ?.name || 'N/A'}
-                        </td>
-
-                        <td>
-                          {c.diagnosis || 'N/A'}
-                        </td>
-
-                        <td>
-                         ₹{c.visitPayment || 0}
-                        </td>
-
-
                       </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+                    ) : (
+                      centralData.map((c, i) => (
+                        <tr key={ i }>
+                          <td>
+                            { new Date(
+                              c.consultationDateTime
+                            ).toLocaleString() }
+                          </td>
+
+                          <td>
+                            { c.patientId?.fullName ||
+                              'N/A' }
+                          </td>
+
+                          <td>
+                            { c.doctorId?.userId?.name ||
+                              'N/A' }
+                          </td>
+
+                          <td>
+                            { c.doctorId?.specialty
+                              ?.name || 'N/A' }
+                          </td>
+
+                          <td>
+                            { c.diagnosis || 'N/A' }
+                          </td>
+
+                          <td>
+                            ₹{ c.visitPayment || 0 }
+                          </td>
+
+
+                        </tr>
+                      ))
+                    ) }
+                  </tbody>
+                </table>
 
               </div>
             </>
-          )}
+          ) }
 
-        {/* DEPARTMENT */}
+        {/* DEPARTMENT */ }
 
-        {(reportType === 'department' ||
+        { (reportType === 'department' ||
           reportType === 'all') &&
           hasFetched && (
             <>
@@ -616,12 +616,12 @@ if (
                 Department Wise Report
               </h3>
 
-              {Object.keys(
+              { Object.keys(
                 departmentWiseData
               ).map((dept, index) => (
-                <div key={index}>
+                <div key={ index }>
 
-                  <h4>{dept}</h4>
+                  <h4>{ dept }</h4>
 
                   <table className="opd-table">
 
@@ -631,34 +631,34 @@ if (
                         <th>Patient</th>
                         <th>Doctor</th>
                         <th>Diagnosis</th>
-                        {/* <th>Payment</th> */}
+                        {/* <th>Payment</th> */ }
                       </tr>
                     </thead>
 
                     <tbody>
-                      {departmentWiseData[
+                      { departmentWiseData[
                         dept
                       ].map((c, i) => (
-                        <tr key={i}>
+                        <tr key={ i }>
                           <td>
-                            {new Date(
+                            { new Date(
                               c.consultationDateTime
-                            ).toLocaleString()}
+                            ).toLocaleString() }
                           </td>
 
                           <td>
-                            {c.patientId
-                              ?.fullName || 'N/A'}
+                            { c.patientId
+                              ?.fullName || 'N/A' }
                           </td>
 
                           <td>
-                            {c.doctorId?.userId
-                              ?.name || 'N/A'}
+                            { c.doctorId?.userId
+                              ?.name || 'N/A' }
                           </td>
 
                           <td>
-                            {c.diagnosis ||
-                              'N/A'}
+                            { c.diagnosis ||
+                              'N/A' }
                           </td>
 
 
@@ -668,18 +668,18 @@ if (
 
 
                         </tr>
-                      ))}
+                      )) }
                     </tbody>
 
                   </table>
                 </div>
-              ))}
+              )) }
             </>
-          )}
+          ) }
 
-        {/* DOCTOR */}
+        {/* DOCTOR */ }
 
-        {(reportType === 'doctor' ||
+        { (reportType === 'doctor' ||
           reportType === 'all') &&
           hasFetched && (
             <>
@@ -687,17 +687,17 @@ if (
                 Doctor Wise Report
               </h3>
 
-              {doctorWiseData.map((doc, index) => (
-                <div key={index}>
+              { doctorWiseData.map((doc, index) => (
+                <div key={ index }>
 
                   <h4>
-                    Dr. {doc.doctor.name}
+                    Dr. { doc.doctor.name }
                   </h4>
 
                   <p>
                     Total Consultations :
-                    {' '}
-                    {doc.totalConsultations}
+                    { ' ' }
+                    { doc.totalConsultations }
                   </p>
 
                   <table className="opd-table">
@@ -713,52 +713,52 @@ if (
                     </thead>
 
                     <tbody>
-                      {doc.consultations.map(
+                      { doc.consultations.map(
                         (c, i) => (
-                          <tr key={i}>
+                          <tr key={ i }>
                             <td>
-                              {new Date(
+                              { new Date(
                                 c.consultationDateTime
-                              ).toLocaleString()}
+                              ).toLocaleString() }
                             </td>
 
                             <td>
-                              {c.patientId
+                              { c.patientId
                                 ?.fullName ||
-                                'N/A'}
+                                'N/A' }
                             </td>
 
                             <td>
-                              {c.chiefComplaint ||
-                                'N/A'}
+                              { c.chiefComplaint ||
+                                'N/A' }
                             </td>
 
                             <td>
-                              {c.diagnosis ||
-                                'N/A'}
+                              { c.diagnosis ||
+                                'N/A' }
                             </td>
 
 
                             <td>
-                                 ₹{c.visitPayment || 0}
+                              ₹{ c.visitPayment || 0 }
                             </td>
 
 
 
                           </tr>
                         )
-                      )}
+                      ) }
                     </tbody>
 
                   </table>
                 </div>
-              ))}
+              )) }
             </>
-          )}
+          ) }
 
-        {/* NEW OLD */}
+        {/* NEW OLD */ }
 
-        {(reportType === 'newold' ||
+        { (reportType === 'newold' ||
           reportType === 'all') &&
           hasFetched &&
           newVsOldData && (
@@ -813,11 +813,11 @@ if (
                 </tbody>
               </table>
             </>
-          )}
+          ) }
 
-        {/* SONOGRAPHY */}
+        {/* SONOGRAPHY */ }
 
-        {(reportType === 'sonography' ||
+        { (reportType === 'sonography' ||
           reportType === 'all') &&
           hasFetched && (
             <>
@@ -841,7 +841,7 @@ if (
                 </thead>
 
                 <tbody>
-                  {sonographyData.length === 0 ? (
+                  { sonographyData.length === 0 ? (
                     <tr>
                       <td colSpan="8">
                         No reports found
@@ -849,351 +849,351 @@ if (
                     </tr>
                   ) : (
                     sonographyData.map((s, i) => (
-                      <tr key={i}>
+                      <tr key={ i }>
 
                         <td>
-                          {new Date(
+                          { new Date(
                             s.createdAt
-                          ).toLocaleString()}
+                          ).toLocaleString() }
                         </td>
 
                         <td>
-                          {s.patientId
-                            ?.fullName || 'N/A'}
+                          { s.patientId
+                            ?.fullName || 'N/A' }
                         </td>
 
                         <td>
-                          {s.doctorId?.userId
-                            ?.name || 'N/A'}
+                          { s.doctorId?.userId
+                            ?.name || 'N/A' }
                         </td>
 
                         <td>
-                          {s.scanType || 'N/A'}
+                          { s.scanType || 'N/A' }
                         </td>
 
                         <td>
-                              {s.procedureType || s.manualChargeId?.itemName || 'N/A'} 
+                          { s.procedureType || s.manualChargeId?.itemName || 'N/A' }
                         </td>
 
                         <td>
-                          {s.report || 'N/A'}
+                          { s.report || 'N/A' }
                         </td>
 
                         <td>
-                          ₹{s.cost || 0}
+                          ₹{ s.cost || 0 }
                         </td>
 
                         <td>
-                          {s.status ||
-                            'Pending'}
+                          { s.status ||
+                            'Pending' }
                         </td>
 
                       </tr>
                     ))
-                  )}
+                  ) }
                 </tbody>
 
               </table>
             </>
-          )}
+          ) }
 
 
-         {/* Billing Summary UI */}
+        {/* Billing Summary UI */ }
 
-   {(reportType === 'billing' ||
-  reportType === 'all') &&
-  billingSummary && (
+        { (reportType === 'billing' ||
+          reportType === 'all') &&
+          billingSummary && (
 
-    <>
+            <>
 
-      <h2>Billing Summary</h2>
+              <h2>Billing Summary</h2>
 
-      <h3>
-        Grand Total:
-        ₹{
-          typeof billingSummary.totalAmount=== 'number'
-            ? billingSummary.totalAmount.toFixed(2)
-            : '0.00'
-        }
-      </h3>
-
-      {/* ITEM BREAKDOWN */}
-
-      <h3>Breakdown by Item Type</h3>
-
-      <table className="table">
-        <thead>
-          <tr>
-            <th>Item Type</th>
-            <th>Total Amount</th>
-            <th>Count</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          {(billingSummary.breakdown || []).map(
-            (item, index) => (
-
-              <tr key={index}>
-                <td>{item.type}</td>
-                <td>
-                  ₹{
-                    typeof item.amount === 'number'
-                      ? item.amount.toFixed(2)
-                      : '0.00'
-                  }
-                </td>
-                <td>{item.count}</td>
-              </tr>
-
-            )
-          )}
-
-        </tbody>
-      </table>
-
-      {/* PAYMENT STATUS */}
-
-      <h3>Payment Status Breakdown</h3>
-
-      <table className="table">
-
-        <thead>
-          <tr>
-            <th>Status</th>
-            <th>Total Amount</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          {(billingSummary.paymentStatusBreakdown || []).map(
-            (status, index) => (
-
-              <tr key={index}>
-                <td>{status._id || 'N/A'}</td>
-                <td>
-                  ₹{
-                    typeof status.totalAmount === 'number'
-                      ? status.totalAmount.toFixed(2)
-                      : '0.00'
-                  }
-                </td>
-                
-              </tr>
-
-            )
-          )}
-
-        </tbody>
-      </table>
-
-      {/* BILL DETAILS */}
-
-      {billingSummary.bills?.length > 0 && (
-        <>
-
-          <h3>Bill Details</h3>
-
-          <table className="table">
-
-            <thead>
-              <tr>
-                <th>Bill No</th>
-                <th>Patient</th>
-                <th>Date</th>
-                <th>Total</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-
-            <tbody>
-
-              {billingSummary.bills.map((bill, index) => (
-
-                <tr key={bill._id || index}>
-
-               <td>
-  {bill.billId ? bill.billId : (bill.billNumber ? bill.billNumber : bill._id)}
-</td>
-
-                  <td>
-                    {bill.patient_id_ref?.fullName ||
-                      bill.patient?.fullName ||
-                      'N/A'}
-                  </td>
-
-                  <td>
-                    {bill.createdAt
-                      ? new Date(
-                          bill.createdAt
-                        ).toLocaleDateString()
-                      : 'N/A'}
-                  </td>
-
+              <h3>
+                Grand Total:
                 ₹{
-  typeof bill.total_amount === 'number'
-    ? bill.total_amount.toFixed(2)
-    : '0.00'
-}
+                  typeof billingSummary.totalAmount === 'number'
+                    ? billingSummary.totalAmount.toFixed(2)
+                    : '0.00'
+                }
+              </h3>
 
-                  <td>
-                    {bill.payment_status || 'N/A'}
-                  </td>
+              {/* ITEM BREAKDOWN */ }
 
-                </tr>
+              <h3>Breakdown by Item Type</h3>
 
-              ))}
+              <table className="table">
+                <thead>
+                  <tr>
+                    <th>Item Type</th>
+                    <th>Total Amount</th>
+                    <th>Count</th>
+                  </tr>
+                </thead>
 
-            </tbody>
+                <tbody>
 
-          </table>
+                  { (billingSummary.breakdown || []).map(
+                    (item, index) => (
 
-        </>
-      )}
+                      <tr key={ index }>
+                        <td>{ item.type }</td>
+                        <td>
+                          ₹{
+                            typeof item.amount === 'number'
+                              ? item.amount.toFixed(2)
+                              : '0.00'
+                          }
+                        </td>
+                        <td>{ item.count }</td>
+                      </tr>
 
-    </>
-)}
+                    )
+                  ) }
+
+                </tbody>
+              </table>
+
+              {/* PAYMENT STATUS */ }
+
+              <h3>Payment Status Breakdown</h3>
+
+              <table className="table">
+
+                <thead>
+                  <tr>
+                    <th>Status</th>
+                    <th>Total Amount</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+
+                  { (billingSummary.paymentStatusBreakdown || []).map(
+                    (status, index) => (
+
+                      <tr key={ index }>
+                        <td>{ status._id || 'N/A' }</td>
+                        <td>
+                          ₹{
+                            typeof status.totalAmount === 'number'
+                              ? status.totalAmount.toFixed(2)
+                              : '0.00'
+                          }
+                        </td>
+
+                      </tr>
+
+                    )
+                  ) }
+
+                </tbody>
+              </table>
+
+              {/* BILL DETAILS */ }
+
+              { billingSummary.bills?.length > 0 && (
+                <>
+
+                  <h3>Bill Details</h3>
+
+                  <table className="table">
+
+                    <thead>
+                      <tr>
+                        <th>Bill No</th>
+                        <th>Patient</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+
+                      { billingSummary.bills.map((bill, index) => (
+
+                        <tr key={ bill._id || index }>
+
+                          <td>
+                            { bill.billId ? bill.billId : (bill.billNumber ? bill.billNumber : bill._id) }
+                          </td>
+
+                          <td>
+                            { bill.patient_id_ref?.fullName ||
+                              bill.patient?.fullName ||
+                              'N/A' }
+                          </td>
+
+                          <td>
+                            { bill.createdAt
+                              ? new Date(
+                                bill.createdAt
+                              ).toLocaleDateString()
+                              : 'N/A' }
+                          </td>
+
+                          <td>₹{
+                            typeof bill.total_amount === 'number'
+                              ? bill.total_amount.toFixed(2)
+                              : '0.00'
+                          }</td>
+
+                          <td>
+                            { bill.payment_status || 'N/A' }
+                          </td>
+
+                        </tr>
+
+                      )) }
+
+                    </tbody>
+
+                  </table>
+
+                </>
+              ) }
+
+            </>
+          ) }
 
 
 
 
-       {/* Payment Reconciliation UI */}
+        {/* Payment Reconciliation UI */ }
 
 
-       {(reportType === 'payment' ||
-  reportType === 'all') &&
-  hasFetched &&
-  paymentRecon && (
-    <>
-      <h3>
-        Payment Reconciliation
-      </h3>
+        { (reportType === 'payment' ||
+          reportType === 'all') &&
+          hasFetched &&
+          paymentRecon && (
+            <>
+              <h3>
+                Payment Reconciliation
+              </h3>
 
-      <table className="opd-table">
-        <tbody>
+              <table className="opd-table">
+                <tbody>
 
-          <tr>
-            <th>Total Received</th>
+                  <tr>
+                    <th>Total Received</th>
 
-            <td>
-              ₹
-              {paymentRecon.totalReceived}
-            </td>
-          </tr>
+                    <td>
+                      ₹
+                      { paymentRecon.totalReceived }
+                    </td>
+                  </tr>
 
-        </tbody>
-      </table>
+                </tbody>
+              </table>
 
-      <h4>
-        Method Breakdown
-      </h4>
+              <h4>
+                Method Breakdown
+              </h4>
 
-      <table className="opd-table">
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>Amount</th>
-          </tr>
-        </thead>
+              <table className="opd-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
 
-        <tbody>
-          {Object.entries(
-            paymentRecon.methodBreakdown ||
-              {}
-          ).map(([k, v], i) => (
-            <tr key={i}>
-              <td>{k}</td>
-              <td>₹{v}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                <tbody>
+                  { Object.entries(
+                    paymentRecon.methodBreakdown ||
+                    {}
+                  ).map(([k, v], i) => (
+                    <tr key={ i }>
+                      <td>{ k }</td>
+                      <td>₹{ v }</td>
+                    </tr>
+                  )) }
+                </tbody>
+              </table>
 
-      <h4>
-        User Collection
-      </h4>
+              <h4>
+                User Collection
+              </h4>
 
-      <table className="opd-table">
-        <thead>
-          <tr>
-            <th>User</th>
-            <th>Amount</th>
-          </tr>
-        </thead>
+              <table className="opd-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
 
-        <tbody>
-          {Object.entries(
-            paymentRecon.userBreakdown ||
-              {}
-          ).map(([k, v], i) => (
-            <tr key={i}>
-              <td>{k}</td>
-              <td>₹{v}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                <tbody>
+                  { Object.entries(
+                    paymentRecon.userBreakdown ||
+                    {}
+                  ).map(([k, v], i) => (
+                    <tr key={ i }>
+                      <td>{ k }</td>
+                      <td>₹{ v }</td>
+                    </tr>
+                  )) }
+                </tbody>
+              </table>
 
-      <h4>
-        Payment List
-      </h4>
+              <h4>
+                Payment List
+              </h4>
 
-      <table className="opd-table">
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Bill NO</th>
-            <th>Patient</th>
-            <th>Method</th>
-            <th>Amount</th>
-            <th>Received By</th>
-          </tr>
-        </thead>
+              <table className="opd-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Bill NO</th>
+                    <th>Patient</th>
+                    <th>Method</th>
+                    <th>Amount</th>
+                    <th>Received By</th>
+                  </tr>
+                </thead>
 
-        <tbody>
-          {paymentRecon.payments?.map(
-            (p, i) => (
-              <tr key={i}>
-                <td>
-                  {new Date(
-                    p.payment_date
-                  ).toLocaleString()}
-                </td>
-                                 <td>
-  {p.bill_id_ref?.billId ||
-    p.bill_id_ref?.billNumber ||
-    p.bill_id_ref?._id ||
-    'N/A'}
-</td>
-                <td>
-                  {p.bill_id_ref
-                    ?.patient_id_ref
-                    ?.fullName || 'N/A'}
-                </td>
+                <tbody>
+                  { paymentRecon.payments?.map(
+                    (p, i) => (
+                      <tr key={ i }>
+                        <td>
+                          { new Date(
+                            p.payment_date
+                          ).toLocaleString() }
+                        </td>
+                        <td>
+                          { p.bill_id_ref?.billId ||
+                            p.bill_id_ref?.billNumber ||
+                            p.bill_id_ref?._id ||
+                            'N/A' }
+                        </td>
+                        <td>
+                          { p.bill_id_ref
+                            ?.patient_id_ref
+                            ?.fullName || 'N/A' }
+                        </td>
 
-                <td>
-                  {p.payment_method}
-                </td>
+                        <td>
+                          { p.payment_method }
+                        </td>
 
-                <td>
-                  ₹
-                  {p.amount_paid}
-                </td>
+                        <td>
+                          ₹
+                          { p.amount_paid }
+                        </td>
 
-                <td>
-                  {p
-                    .received_by_user_id_ref
-                    ?.name || 'N/A'}
-                </td>
-              </tr>
-            )
-          )}
-        </tbody>
-      </table>
-    </>
-  )}
+                        <td>
+                          { p
+                            .received_by_user_id_ref
+                            ?.name || 'N/A' }
+                        </td>
+                      </tr>
+                    )
+                  ) }
+                </tbody>
+              </table>
+            </>
+          ) }
 
 
 
