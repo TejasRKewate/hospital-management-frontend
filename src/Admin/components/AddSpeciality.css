@@ -1,0 +1,155 @@
+/* ==========================================================
+   AddSpeciality.css — matches AddUser.new.css / ViewUsers.css
+   Palette: green (#064e3b) + amber (#f5b93a)
+   Drop the inline styles in AddSpeciality.js and use these classes.
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --sp-bg-900: #042f24;
+  --sp-bg-700: #064e3b;
+  --sp-bg-600: #0a6447;
+  --sp-accent: #f5b93a;
+  --sp-accent-dk: #d99a1e;
+  --sp-page: #eef4f1;
+  --sp-card: #ffffff;
+  --sp-line: #e2e8e5;
+  --sp-line-2: #cbd5d1;
+  --sp-text: #0f2a22;
+  --sp-text-2: #4b5f58;
+  --sp-muted: #6b7f77;
+  --sp-input-bg: #f7faf9;
+  --sp-radius: 18px;
+  --sp-shadow: 0 18px 40px rgba(4,47,36,.12);
+}
+
+/* ---------- PAGE ---------- */
+.speciality-page {
+  padding: 28px;
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  color: var(--sp-text);
+  background: var(--sp-page);
+  border-radius: 15px;
+}
+.speciality-header { margin-bottom: 20px; }
+.speciality-header h2 {
+  margin: 0 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -.3px;
+}
+.speciality-header p { margin: 0; font-size: 13px; color: var(--sp-muted); }
+.speciality-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(0, 1.6fr);
+  gap: 24px; align-items: start;
+}
+/* If you keep single-column: .speciality-grid { grid-template-columns: 1fr; max-width: 900px; margin: 0 auto; } */
+
+/* ---------- CARDS ---------- */
+.speciality-card {
+  background: var(--sp-card);
+  border: 1px solid var(--sp-line);
+  border-radius: var(--sp-radius);
+  box-shadow: var(--sp-shadow);
+  overflow: hidden;
+}
+.speciality-card > h3 {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0; padding: 20px 26px;
+  font-size: 18px; font-weight: 800; letter-spacing: -.3px;
+  color: #fff; background: var(--sp-bg-700);
+  border-bottom: 3px solid var(--sp-accent);
+}
+.speciality-card > h3::before {
+  content: ""; flex-shrink: 0; width: 38px; height: 38px; border-radius: 11px;
+  background-color: var(--sp-accent); background-repeat: no-repeat;
+  background-position: center; background-size: 20px 20px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+.speciality-card.add-card > h3::before {
+  background-image: url("data:image/svg+xml;utf8,[STRIPPED]");
+}
+.speciality-card.bulk-card > h3::before {
+  background-image: url("data:image/svg+xml;utf8,[STRIPPED]");
+}
+.speciality-card-body { padding: 22px 26px 26px; }
+
+/* ---------- FORM ---------- */
+.speciality-form { display: flex; flex-direction: column; gap: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 600; color: var(--sp-text); }
+.field label span { color: #dc2626; }
+.field input, .field textarea {
+  width: 100%; padding: 12px 14px; font-family: inherit; font-size: 14px;
+  color: var(--sp-text); background: var(--sp-input-bg);
+  border: 1.5px solid var(--sp-line-2); border-radius: 12px; outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #8a9a94; }
+.field input:focus, .field textarea:focus {
+  background: #fff; border-color: var(--sp-bg-600);
+  box-shadow: 0 0 0 4px rgba(6,78,59,.12);
+}
+.error-text { font-size: 12px; font-weight: 600; color: #dc2626; margin-top: -8px; }
+
+/* ---------- BUTTONS ---------- */
+.btn-primary {
+  width: 100%; padding: 14px; font-family: inherit; font-size: 15px; font-weight: 700;
+  color: var(--sp-bg-900); background: var(--sp-accent); border: none;
+  border-radius: 14px; cursor: pointer;
+  box-shadow: 0 12px 26px rgba(245,185,58,.28);
+  transition: transform .15s, background .2s, box-shadow .2s;
+}
+.btn-primary:hover { background: var(--sp-accent-dk); transform: translateY(-2px); }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* ---------- BULK UPLOAD ---------- */
+.bulk-box {
+  padding: 22px 20px; text-align: center; background: #f7faf9;
+  border: 2px dashed #9db8ad; border-radius: 14px;
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+}
+.bulk-box h4 { margin: 0; font-size: 15px; font-weight: 700; }
+.bulk-box p { margin: 0; font-size: 12px; color: var(--sp-muted); }
+.bulk-box input[type="file"] { width: 100%; font-size: 12px; color: var(--sp-muted); }
+.bulk-box input[type="file"]::file-selector-button {
+  margin-right: 10px; padding: 8px 14px; font-family: inherit; font-size: 12px;
+  font-weight: 600; color: #fff; background: var(--sp-bg-700);
+  border: none; border-radius: 8px; cursor: pointer;
+}
+.tip {
+  margin-top: 16px; padding: 12px 14px; font-size: 12px; line-height: 1.5; color: #5a4630;
+  background: rgba(245,185,58,.14); border-left: 4px solid var(--sp-accent); border-radius: 8px;
+}
+.file-name { font-size: 12px; font-weight: 600; color: var(--sp-bg-700); }
+
+/* ---------- LIST (your fetched specialties — optional, add if you render it) ---------- */
+.speciality-list { margin-top: 20px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.speciality-item {
+  padding: 16px 18px; background: var(--sp-card); border: 1px solid var(--sp-line);
+  border-radius: 14px; box-shadow: 0 8px 20px rgba(4,47,36,.06);
+}
+.speciality-item h4 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.speciality-item p { margin: 0; font-size: 13px; color: var(--sp-text-2); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.empty-state { padding: 22px; text-align: center; font-size: 14px; font-weight: 600; color: var(--sp-muted); background: var(--sp-card); border: 1px solid var(--sp-line); border-radius: var(--sp-radius); }
+
+/* ---------- TOASTS ---------- */
+.Toastify__toast--success { background: #fff; color: var(--sp-text); border-left: 4px solid var(--sp-accent); }
+.Toastify__toast--error { background: #fef2f2; color: #991b1b; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1100px) { .speciality-grid { grid-template-columns: 1fr; } .speciality-list { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {
+  .speciality-page { padding: 16px; }
+  .speciality-card > h3 { padding: 18px; font-size: 16px; }
+  .speciality-card-body { padding: 18px; }
+}
+
+/* ---------- LIST HEADER + SEARCH (added in fix) ---------- */
+.speciality-list-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:24px 0 14px; flex-wrap:wrap; }
+.speciality-list-head h3 { margin:0; font-size:18px; font-weight:800; display:flex; align-items:center; gap:10px; }
+.count-badge { min-width:28px; height:28px; padding:0 8px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#042f24; background:#f5b93a; border-radius:99px; }
+.speciality-search { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #e2e8e5; border-radius:12px; padding:0 14px; box-shadow:0 8px 20px rgba(4,47,36,.06); flex:1; max-width:360px; min-width:220px; }
+.speciality-search input { border:none; outline:none; padding:12px 0; width:100%; font-family:inherit; font-size:14px; color:#0f2a22; background:transparent; }
+.speciality-search input::placeholder { color:#8a9a94; }
+.speciality-search:focus-within { border-color:#0a6447; box-shadow:0 0 0 4px rgba(6,78,59,.12); }

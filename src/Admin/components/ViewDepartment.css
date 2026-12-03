@@ -1,220 +1,173 @@
-/* =========================
-   View Department Page
-========================= */
+/* ==========================================================
+   ViewDepartment.css — matches ViewUsers.css / AddSpeciality.css
+   Palette: green (#064e3b) + amber (#f5b93a)
+   Works with ViewDepartment.js as-is — no JSX change needed
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+:root {
+  --vd-bg-900: #042f24;
+  --vd-bg-700: #064e3b;
+  --vd-bg-600: #0a6447;
+  --vd-accent: #f5b93a;
+  --vd-accent-dk: #d99a1e;
+  --vd-page: #eef4f1;
+  --vd-card: #ffffff;
+  --vd-line: #e2e8e5;
+  --vd-line-2: #cbd5d1;
+  --vd-text: #0f2a22;
+  --vd-text-2: #4b5f58;
+  --vd-muted: #6b7f77;
+  --vd-input-bg: #f7faf9;
+  --vd-radius: 18px;
+  --vd-shadow: 0 18px 40px rgba(4,47,36,.12);
+}
+
+/* ---------- PAGE ---------- */
 .view-department-container {
-  display: flex;
-  justify-content: center;
-  padding: 30px 20px;
-  min-height: 100vh;
-  background: #F7F3EE;
+  padding: 28px;
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  color: var(--vd-text);
+  background: var(--vd-page);
+  border-radius: 15px;
 }
 
+/* ---------- CARD ---------- */
 .view-department-card {
-  width: 100%;
-  max-width: 1100px;
-  background: #FFFDF9;
-  border-radius: 16px;
-  padding: 25px;
-  border: 1px solid #E8DCCB;
-  box-shadow: 0 8px 24px rgba(139, 94, 60, 0.08);
+  background: var(--vd-card);
+  border: 1px solid var(--vd-line);
+  border-radius: var(--vd-radius);
+  box-shadow: var(--vd-shadow);
+  overflow: hidden;
 }
 
-/* =========================
-   Title
-========================= */
-
+/* Header — same pattern as AddSpeciality / ViewUsers */
 .view-title {
-  text-align: center;
-  font-size: 28px;
-  font-weight: 700;
-  color: #8B5E3C;
-  margin-bottom: 25px;
-  letter-spacing: 0.5px;
+  display: flex; align-items: center; gap: 12px;
+  margin: 0; padding: 20px 26px;
+  font-size: 18px; font-weight: 800; letter-spacing: -.3px;
+  color: #fff; background: var(--vd-bg-700);
+  border-bottom: 3px solid var(--vd-accent);
+}
+.view-title::before {
+  content: ""; flex-shrink: 0; width: 38px; height: 38px; border-radius: 11px;
+  background-color: var(--vd-accent); background-repeat: no-repeat;
+  background-position: center; background-size: 20px 20px;
+  background-image: url("data:image/svg+xml;utf8,[STRIPPED]");
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+/* Count badge if you add <span className="count-badge">{departments.length}</span> inside h2 */
+.count-badge {
+  min-width: 28px; height: 28px; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #042f24;
+  background: var(--vd-accent); border-radius: 99px;
+  margin-left: auto;
 }
 
-/* =========================
-   Messages
-========================= */
-
-.error-text {
-  text-align: center;
-  color: #dc2626;
-  font-weight: 600;
-  margin: 20px 0;
+/* ---------- TOOLBAR (optional — add search later, CSS already ready) ---------- */
+.dept-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 18px 26px 0; flex-wrap: wrap;
 }
-
-.no-data {
-  text-align: center;
-  color: #6B4F3A;
-  font-style: italic;
-  padding: 20px;
-  font-size: 16px;
+.dept-toolbar p { margin: 0; font-size: 13px; color: var(--vd-muted); }
+.dept-search {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--vd-input-bg); border: 1.5px solid var(--vd-line-2);
+  border-radius: 12px; padding: 0 14px; flex: 1; max-width: 360px; min-width: 220px;
 }
+.dept-search input {
+  border: none; outline: none; padding: 12px 0; width: 100%;
+  font-family: inherit; font-size: 14px; color: var(--vd-text); background: transparent;
+}
+.dept-search input::placeholder { color: #8a9a94; }
+.dept-search:focus-within { background: #fff; border-color: var(--vd-bg-600); box-shadow: 0 0 0 4px rgba(6,78,59,.12); }
 
-/* =========================
-   Table Wrapper
-========================= */
-
+/* ---------- TABLE ---------- */
 .table-wrapper {
+  padding: 20px 26px 26px;
+  width: 100%; max-width: 100%;
   overflow-x: auto;
-  border-radius: 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: #cbd5d1 transparent;
 }
-
-/* =========================
-   Table
-========================= */
+.table-wrapper::-webkit-scrollbar { height: 8px; }
+.table-wrapper::-webkit-scrollbar-thumb { background: #cbd5d1; border-radius: 99px; }
 
 .department-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 700px;
-  background: #FFFDF9;
-}
-
-.department-table th {
-  background: #8B5E3C;
-  color: #FFFDF9;
-  padding: 14px;
-  text-align: left;
-  font-size: 15px;
-  font-weight: 600;
-  border: 1px solid #CDB79E;
-}
-
-.department-table td {
-  padding: 13px;
-  border: 1px solid #E8DCCB;
-  color: #4A3426;
+  width: 100%; min-width: 560px;
+  border-collapse: separate; border-spacing: 0;
   font-size: 14px;
 }
+.department-table thead th {
+  text-align: left; padding: 14px 16px;
+  font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  color: #fff; background: var(--vd-bg-700);
+  border-bottom: 3px solid var(--vd-accent);
+  white-space: nowrap;
+}
+.department-table thead th:first-child { border-top-left-radius: 12px; }
+.department-table thead th:last-child { border-top-right-radius: 12px; }
 
-/* Alternate Rows */
+.department-table tbody td {
+  padding: 14px 16px; color: var(--vd-text);
+  border-bottom: 1px solid var(--vd-line);
+  vertical-align: top; line-height: 1.5;
+}
+.department-table tbody tr:last-child td { border-bottom: none; }
+.department-table tbody tr { transition: background .15s ease; }
+.department-table tbody tr:hover { background: #f7faf9; }
 
-.department-table tbody tr:nth-child(even) {
-  background: #F7F3EE;
+/* Name — bold, capped so long names don't stretch table */
+.department-table tbody td:nth-child(1) {
+  font-weight: 700; white-space: nowrap;
+  min-width: 160px; max-width: 260px;
+  overflow: hidden; text-overflow: ellipsis;
+}
+/* Description — wraps nicely */
+.department-table tbody td:nth-child(2) {
+  color: var(--vd-text-2);
+  min-width: 280px;
+  word-break: break-word;
 }
 
-.department-table tbody tr:nth-child(odd) {
-  background: #FFFDF9;
+/* ---------- STATES ---------- */
+.error-text {
+  margin: 18px 26px 0; padding: 12px 14px;
+  font-size: 13px; font-weight: 600; color: #991b1b;
+  background: #fef2f2; border-left: 4px solid #dc2626; border-radius: 8px;
+}
+.no-data {
+  margin: 20px 26px 26px; padding: 22px; text-align: center;
+  font-size: 14px; font-weight: 600; color: var(--vd-muted);
+  background: #f7faf9; border: 1px dashed var(--vd-line-2); border-radius: 12px;
 }
 
-/* Hover Effect */
-
-.department-table tbody tr:hover {
-  background: #F1E6D8;
-  transition: 0.2s ease;
+/* ---------- BULK UPLOAD (if you uncomment BulkUploadDepartment) ---------- */
+.view-department-card .bulk-upload-box {
+  margin: 18px 26px 0; padding: 22px 20px; text-align: center;
+  background: #f7faf9; border: 2px dashed #9db8ad; border-radius: 14px;
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
 }
-
-/* =========================
-   Bulk Upload Section
-========================= */
-
-.bulk-upload-container {
-  background: #FFFDF9;
-  border: 1px solid #E8DCCB;
-  border-radius: 14px;
-  padding: 20px;
-  margin-bottom: 25px;
-  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.06);
+.view-department-card .bulk-upload-box input[type="file"] { width: 100%; font-size: 12px; color: var(--vd-muted); }
+.view-department-card .bulk-upload-box input[type="file"]::file-selector-button {
+  margin-right: 10px; padding: 8px 14px; font-family: inherit; font-size: 12px;
+  font-weight: 600; color: #fff; background: var(--vd-bg-700); border: none; border-radius: 8px; cursor: pointer;
 }
-
-.bulk-upload-title {
-  color: #8B5E3C;
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 15px;
+.view-department-card .bulk-upload-box button {
+  width: 100%; padding: 12px; font-family: inherit; font-size: 14px; font-weight: 700;
+  color: var(--vd-bg-900); background: var(--vd-accent); border: none; border-radius: 12px;
+  cursor: pointer; box-shadow: 0 8px 20px rgba(245,185,58,.30);
 }
+.view-department-card .bulk-upload-box button:hover { background: var(--vd-accent-dk); }
 
-.bulk-upload-actions {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-.bulk-upload-input {
-  flex: 1;
-  min-width: 250px;
-  border: 1px solid #D8C3A5;
-  border-radius: 8px;
-  padding: 10px;
-  background: #FFFDF9;
-  color: #4A3426;
-  cursor: pointer;
-}
-
-/* =========================
-   Upload Button
-========================= */
-
-.bulk-upload-actions button {
-  background: #C89B3C;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 11px 22px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.bulk-upload-actions button:hover {
-  background: #B8862B;
-  transform: translateY(-1px);
-}
-
-/* =========================
-   Scrollbar
-========================= */
-
-.table-wrapper::-webkit-scrollbar {
-  height: 8px;
-}
-
-.table-wrapper::-webkit-scrollbar-track {
-  background: #F7F3EE;
-}
-
-.table-wrapper::-webkit-scrollbar-thumb {
-  background: #C89B3C;
-  border-radius: 10px;
-}
-
-/* =========================
-   Mobile
-========================= */
-
-@media (max-width: 768px) {
-  .view-department-container {
-    padding: 15px;
-  }
-
-  .view-department-card {
-    padding: 15px;
-  }
-
-  .view-title {
-    font-size: 22px;
-  }
-
-  .department-table th,
-  .department-table td {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .bulk-upload-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .bulk-upload-input {
-    width: 100%;
-    min-width: auto;
-  }
-
-  .bulk-upload-actions button {
-    width: 100%;
-  }
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px) {
+  .view-department-container { padding: 16px; }
+  .view-title { padding: 18px; font-size: 16px; }
+  .table-wrapper { padding: 16px 18px 18px; }
+  .department-table { min-width: 480px; }
+  .department-table thead th, .department-table tbody td { padding: 12px 14px; }
+  .dept-toolbar { padding: 16px 18px 0; }
 }

@@ -1,163 +1,172 @@
+/* ==========================================================
+   ViewSpecialty.css — matches ViewDepartment.css / AddSpeciality.css
+   Palette: green (#064e3b) + amber (#f5b93a)
+   Works with ViewSpecialty.js as-is — no JSX change needed
+   NOTE: file is ViewSpecialty.css (your import), not ViewSpeciality.css
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --vs-bg-900: #042f24;
+  --vs-bg-700: #064e3b;
+  --vs-bg-600: #0a6447;
+  --vs-accent: #f5b93a;
+  --vs-accent-dk: #d99a1e;
+  --vs-page: #eef4f1;
+  --vs-card: #ffffff;
+  --vs-line: #e2e8e5;
+  --vs-line-2: #cbd5d1;
+  --vs-text: #0f2a22;
+  --vs-text-2: #4b5f58;
+  --vs-muted: #6b7f77;
+  --vs-input-bg: #f7faf9;
+  --vs-radius: 18px;
+  --vs-shadow: 0 18px 40px rgba(4,47,36,.12);
+}
+
+/* ---------- PAGE / CARD ---------- */
 .specialty-container {
-  padding: 20px;
-  max-width: 1000px;
-  margin: auto;
-  background: #F7F3EE;
-  min-height: 100vh;
+  padding: 28px;
+  min-height: 100%;
+  font-family: 'Inter', sans-serif;
+  color: var(--vs-text);
+  background: var(--vs-page);
+  border-radius: 15px;
 }
 
-/* Title */
-
+/* Title is the card header — same as ViewDepartment */
 .specialty-title {
-  font-size: 32px;
-  font-weight: 700;
-  text-align: center;
-  color: #8B5E3C;
-  margin-bottom: 25px;
+  display: flex; align-items: center; gap: 12px;
+  margin: 0; padding: 20px 26px;
+  font-size: 18px; font-weight: 800; letter-spacing: -.3px;
+  color: #fff; background: var(--vs-bg-700);
+  border-bottom: 3px solid var(--vs-accent);
+  border-radius: var(--vs-radius) var(--vs-radius) 0 0;
+}
+.specialty-title::before {
+  content: ""; flex-shrink: 0; width: 38px; height: 38px; border-radius: 11px;
+  background-color: var(--vs-accent); background-repeat: no-repeat;
+  background-position: center; background-size: 20px 20px;
+  background-image: url("data:image/svg+xml;utf8,[STRIPPED]");
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+}
+/* Count badge if you add <span className="count-badge">{specialties.length}</span> inside h2 */
+.count-badge {
+  min-width: 28px; height: 28px; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #042f24;
+  background: var(--vs-accent); border-radius: 99px;
+  margin-left: auto;
 }
 
-/* Loading & Error */
-
-.loading-text,
-.error-text {
-  text-align: center;
-  font-size: 16px;
-  color: #4A3426;
+/* Body area under the title — gives the table a white card */
+.specialty-container .table-wrapper,
+.specialty-container > p:not(.loading-text):not(.error-text) {
+  background: var(--vs-card);
 }
-
-.error-text {
-  color: #c0392b;
-}
-
-/* Card */
-
-.bulk-upload-container {
-  background: #FFFDF9;
-  padding: 20px;
-  margin-bottom: 25px;
-  border: 1px solid #E8DCCB;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.08);
-}
-
-/* Section Title */
-
-.bulk-upload-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: #8B5E3C;
-  margin-bottom: 15px;
-}
-
-/* Upload Area */
-
-.bulk-upload-actions {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
-.bulk-upload-input {
-  flex: 1;
-  min-width: 220px;
-  padding: 10px;
-  border: 1px solid #D8C3A5;
-  border-radius: 8px;
-  background: #FFFDF9;
-  color: #4A3426;
-}
-
-/* Buttons */
-
-.bulk-upload-actions button {
-  padding: 10px 18px;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  color: white;
-  background: #C89B3C;
-  transition: 0.3s;
-}
-
-.bulk-upload-actions button:hover {
-  background: #B8860B;
-}
-
-/* Table Card */
-
-.table-wrapper {
-  background: #FFFDF9;
-  border: 1px solid #E8DCCB;
-  border-radius: 12px;
+.specialty-container .table-wrapper {
+  border: 1px solid var(--vs-line);
+  border-top: none;
+  border-radius: 0 0 var(--vs-radius) var(--vs-radius);
+  box-shadow: var(--vs-shadow);
+  padding: 20px 26px 26px;
+  width: 100%; max-width: 100%;
   overflow-x: auto;
-  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.08);
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: #cbd5d1 transparent;
 }
+.table-wrapper::-webkit-scrollbar { height: 8px; }
+.table-wrapper::-webkit-scrollbar-thumb { background: #cbd5d1; border-radius: 99px; }
 
-/* Table */
+/* ---------- TOOLBAR (optional — CSS ready, add JSX later) ---------- */
+.specialty-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 18px 26px 0; flex-wrap: wrap;
+  background: var(--vs-card); border: 1px solid var(--vs-line); border-top: none;
+}
+.specialty-toolbar p { margin: 0; font-size: 13px; color: var(--vs-muted); }
+.specialty-search {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--vs-input-bg); border: 1.5px solid var(--vs-line-2);
+  border-radius: 12px; padding: 0 14px; flex: 1; max-width: 360px; min-width: 220px;
+}
+.specialty-search input {
+  border: none; outline: none; padding: 12px 0; width: 100%;
+  font-family: inherit; font-size: 14px; color: var(--vs-text); background: transparent;
+}
+.specialty-search input::placeholder { color: #8a9a94; }
+.specialty-search:focus-within { background: #fff; border-color: var(--vs-bg-600); box-shadow: 0 0 0 4px rgba(6,78,59,.12); }
 
+/* ---------- TABLE ---------- */
 .responsive-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 15px;
+  width: 100%; min-width: 560px;
+  border-collapse: separate; border-spacing: 0;
+  font-size: 14px;
+}
+.responsive-table thead th {
+  text-align: left; padding: 14px 16px;
+  font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase;
+  color: #fff; background: var(--vs-bg-700);
+  border-bottom: 3px solid var(--vs-accent);
+  white-space: nowrap;
+}
+.responsive-table thead th:first-child { border-top-left-radius: 12px; }
+.responsive-table thead th:last-child { border-top-right-radius: 12px; }
+.responsive-table tbody td {
+  padding: 14px 16px; color: var(--vs-text);
+  border-bottom: 1px solid var(--vs-line);
+  vertical-align: top; line-height: 1.5;
+}
+.responsive-table tbody tr:last-child td { border-bottom: none; }
+.responsive-table tbody tr { transition: background .15s ease; }
+.responsive-table tbody tr:hover { background: #f7faf9; }
+
+/* # — narrow, centered */
+.responsive-table tbody td:nth-child(1),
+.responsive-table thead th:nth-child(1) {
+  width: 56px; min-width: 56px; text-align: center;
+  color: var(--vs-muted); font-weight: 700;
+}
+/* Specialty Name — bold, capped */
+.responsive-table tbody td:nth-child(2) {
+  font-weight: 700; white-space: nowrap;
+  min-width: 160px; max-width: 260px;
+  overflow: hidden; text-overflow: ellipsis;
+}
+/* Description — wraps */
+.responsive-table tbody td:nth-child(3) {
+  color: var(--vs-text-2);
+  min-width: 280px;
+  word-break: break-word;
 }
 
-/* Header */
-
-.responsive-table th {
-  background: #8B5E3C;
-  color: #FFFDF9;
-  padding: 12px;
-  border: 1px solid #CDB79E;
-  text-align: left;
+/* ---------- STATES ---------- */
+.loading-text {
+  padding: 28px; text-align: center;
+  font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600;
+  color: var(--vs-muted); background: var(--vs-page);
+}
+.error-text {
+  margin: 0; padding: 22px;
+  font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; text-align: center;
+  color: #991b1b; background: #fef2f2;
+  border: 1px solid #fecaca; border-radius: 12px;
+}
+/* Empty: <p>No specialties found.</p> — inside container */
+.specialty-container > p:not(.loading-text):not(.error-text) {
+  margin: 0; padding: 22px; text-align: center;
+  font-size: 14px; font-weight: 600; color: var(--vs-muted);
+  border: 1px solid var(--vs-line); border-top: none;
+  border-radius: 0 0 var(--vs-radius) var(--vs-radius);
+  box-shadow: var(--vs-shadow);
 }
 
-/* Cells */
-
-.responsive-table td {
-  padding: 12px;
-  border: 1px solid #E8DCCB;
-  color: #4A3426;
-}
-
-/* Alternate Rows */
-
-.responsive-table tbody tr:nth-child(even) {
-  background: #F7F3EE;
-}
-
-.responsive-table tbody tr:nth-child(odd) {
-  background: #FFFDF9;
-}
-
-/* Hover */
-
-.responsive-table tbody tr:hover {
-  background: #EFE4D6;
-}
-
-/* Mobile */
-
-@media (max-width: 768px) {
-
-  .specialty-title {
-    font-size: 24px;
-  }
-
-  .responsive-table th,
-  .responsive-table td {
-    padding: 10px;
-    font-size: 13px;
-  }
-
-  .bulk-upload-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .bulk-upload-input,
-  .bulk-upload-actions button {
-    width: 100%;
-  }
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 640px) {
+  .specialty-container { padding: 16px; }
+  .specialty-title { padding: 18px; font-size: 16px; }
+  .specialty-container .table-wrapper { padding: 16px 18px 18px; }
+  .responsive-table { min-width: 480px; }
+  .responsive-table thead th, .responsive-table tbody td { padding: 12px 14px; }
+  .specialty-toolbar { padding: 16px 18px 0; }
 }

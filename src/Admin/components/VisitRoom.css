@@ -1,0 +1,38 @@
+/* ==========================================================
+   VisitRoom.css — matches LabourRoom.css / ViewSpecialty.css
+   Palette: green (#064e3b) + amber (#f5b93a)
+   Works with VisitRoom.fixed.js (classNames) — see below
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{
+  --vr-bg-900:#042f24; --vr-bg-700:#064e3b; --vr-bg-600:#0a6447;
+  --vr-accent:#f5b93a; --vr-accent-dk:#d99a1e;
+  --vr-page:#eef4f1; --vr-card:#ffffff; --vr-line:#e2e8e5; --vr-line-2:#cbd5d1;
+  --vr-text:#0f2a22; --vr-text-2:#4b5f58; --vr-muted:#6b7f77; --vr-input-bg:#f7faf9;
+  --vr-radius:18px; --vr-shadow:0 18px 40px rgba(4,47,36,.12);
+}
+.visit-page{padding:28px;min-height:100%;font-family:'Inter',sans-serif;color:var(--vr-text);background:var(--vr-page);border-radius:15px}
+.visit-card{background:var(--vr-card);border:1px solid var(--vr-line);border-radius:var(--vr-radius);box-shadow:var(--vr-shadow);overflow:hidden}
+.visit-title{display:flex;align-items:center;gap:12px;margin:0;padding:20px 26px;font-size:18px;font-weight:800;letter-spacing:-.3px;color:#fff;background:var(--vr-bg-700);border-bottom:3px solid var(--vr-accent)}
+.visit-title::before{content:"";flex-shrink:0;width:38px;height:38px;border-radius:11px;background-color:var(--vr-accent);background-repeat:no-repeat;background-position:center;background-size:20px 20px;background-image:url("data:image/svg+xml;utf8,[STRIPPED]");box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.count-badge{min-width:28px;height:28px;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#042f24;background:var(--vr-accent);border-radius:99px;margin-left:auto}
+.visit-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 26px 0;flex-wrap:wrap}
+.visit-toolbar p{margin:0;font-size:13px;color:var(--vr-muted)}
+.visit-search{display:flex;align-items:center;gap:10px;background:var(--vr-input-bg);border:1.5px solid var(--vr-line-2);border-radius:12px;padding:0 14px;flex:1;max-width:360px;min-width:220px}
+.visit-search input{border:none;outline:none;padding:12px 0;width:100%;font-family:inherit;font-size:14px;color:var(--vr-text);background:transparent}
+.visit-search input::placeholder{color:#8a9a94}
+.visit-search:focus-within{background:#fff;border-color:var(--vr-bg-600);box-shadow:0 0 0 4px rgba(6,78,59,.12)}
+.table-wrap{padding:20px 26px 26px;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#cbd5d1 transparent}
+.table-wrap::-webkit-scrollbar{height:8px}.table-wrap::-webkit-scrollbar-thumb{background:#cbd5d1;border-radius:99px}
+.visit-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:14px}
+.visit-table thead th{text-align:left;padding:14px 16px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--vr-bg-700);border-bottom:3px solid var(--vr-accent);white-space:nowrap}
+.visit-table thead th:first-child{border-top-left-radius:12px}.visit-table thead th:last-child{border-top-right-radius:12px}
+.visit-table tbody td{padding:14px 16px;color:var(--vr-text);border-bottom:1px solid var(--vr-line);vertical-align:top;line-height:1.5}
+.visit-table tbody tr:last-child td{border-bottom:none}
+.visit-table tbody tr{transition:background .15s}.visit-table tbody tr:hover{background:#f7faf9}
+.visit-table tbody td:nth-child(1),.visit-table thead th:nth-child(1){width:56px;min-width:56px;text-align:center;color:var(--vr-muted);font-weight:700}
+.visit-table tbody td:nth-child(2){font-weight:700;white-space:nowrap;min-width:160px;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.visit-table tbody td:nth-child(3){color:var(--vr-text-2);min-width:280px;word-break:break-word}
+.error-text{margin:18px 26px 0;padding:12px 14px;font-size:13px;font-weight:600;color:#991b1b;background:#fef2f2;border-left:4px solid #dc2626;border-radius:8px}
+.empty-state{margin:20px 26px 26px;padding:22px;text-align:center;font-size:14px;font-weight:600;color:var(--vr-muted);background:#f7faf9;border:1px dashed var(--vr-line-2);border-radius:12px}
+@media(max-width:640px){.visit-page{padding:16px}.visit-title{padding:18px;font-size:16px}.table-wrap{padding:16px 18px 18px}.visit-table{min-width:520px}.visit-table thead th,.visit-table tbody td{padding:12px 14px}}

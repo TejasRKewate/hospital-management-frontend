@@ -1,5 +1,6 @@
 /* ==========================================================
-   AddUser.css — full dark green theme, two columns
+   AddUser.css — NEW / IMPROVED — light cards, dark green theme
+   Based on your old CSS, rebuilt for readability
    Palette: sidebar green (#064e3b) + amber accent (#f5b93a)
    ========================================================== */
 
@@ -10,56 +11,43 @@
   --au-bg-800: #053d2e;
   --au-bg-700: #064e3b;
   --au-bg-600: #0a6447;
-  --au-card:   #073f31;
-  --au-card-2: #0b4a3a;
-  --au-line:   rgba(255, 255, 255, 0.10);
-  --au-line-2: rgba(255, 255, 255, 0.18);
   --au-accent:    #f5b93a;
   --au-accent-dk: #d99a1e;
-  --au-text:   #ffffff;
-  --au-muted:  #a7d8c4;
+
+  /* NEW — light card system */
+  --au-card:   #ffffff;
+  --au-card-2: #ffffff;
+  --au-page:   #eef4f1;
+  --au-line:   #e2e8e5;
+  --au-line-2: #cbd5d1;
+  --au-text:   #0f2a22;
+  --au-text-2: #4b5f58;
+  --au-muted:  #6b7f77;
+  --au-input-bg: #f7faf9;
+  --au-input-bg-focus: #ffffff;
   --au-radius: 18px;
-  --au-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  --au-shadow: 0 18px 40px rgba(4, 47, 36, 0.12);
 }
 
 /* ---------- PAGE: two-column grid ---------- */
 
 .background-div {
   display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr);
-  gap: 28px;
+  grid-template-columns: minmax(300px, 1fr) minmax(0, 1.6fr);
+  gap: 24px;
   align-items: start;
   padding: 28px;
   min-height: 100%;
   font-family: 'Inter', sans-serif;
   color: var(--au-text);
-  /* background:
-    radial-gradient(circle at 100% 0%, rgba(245, 185, 58, 0.12), transparent 40%),
-    linear-gradient(160deg, var(--au-bg-800) 0%, var(--au-bg-900) 100%); */
-
-
-   background:
-    radial-gradient(circle at 100% 0%, rgba(245, 185, 58, 0.15), transparent 45%),
-    linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--au-bg-800) 65%, transparent) 0%,
-      color-mix(in srgb, var(--au-bg-900) 55%, transparent) 100%
-    );
-
-  /* Glass blur effect */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px); /* Safari support */
-
-  /* Glass edge highlight & depth */
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35); 
+  background: var(--au-page);
   border-radius: 15px;
 }
 
 /* ---------- CARDS ---------- */
 
 .form-container2 {
-  background: linear-gradient(180deg, var(--au-card-2), var(--au-card));
+  background: var(--au-card);
   border: 1px solid var(--au-line);
   border-radius: var(--au-radius);
   box-shadow: var(--au-shadow);
@@ -72,16 +60,16 @@
   align-items: center;
   gap: 12px;
   margin: 0;
-  padding: 22px 26px;
+  padding: 20px 26px;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: -0.3px;
-  color: var(--au-text);
-  background: var(--au-bg-600);
+  color: #ffffff;
+  background: var(--au-bg-700);
   border-bottom: 3px solid var(--au-accent);
 }
 
-/* Icon badge in header */
+/* Icon badge in header — same as old CSS */
 .form-container2 .form-title::before {
   content: "";
   flex-shrink: 0;
@@ -103,6 +91,14 @@
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23064e3b' stroke-width='2.2' stroke-linecap='round'><circle cx='10' cy='8' r='4'/><path d='M3 21c0-3.9 3.1-7 7-7s7 3.1 7 7'/><path d='M19 8v6M16 11h6'/></svg>");
 }
 
+.form-subtitle {
+  padding: 14px 26px 0;
+  margin: 0;
+  font-size: 13px;
+  color: var(--au-muted);
+  line-height: 1.5;
+}
+
 /* ---------- LEFT: BULK UPLOAD ---------- */
 
 .bulk-upload-card {
@@ -114,50 +110,51 @@
 .bulk-dropdown {
   display: block;
   width: calc(100% - 52px);
-  margin: 22px 26px 0;
+  margin: 20px 26px 0;
   padding: 12px 14px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   color: var(--au-text);
-  background: var(--au-bg-800);
+  background: var(--au-input-bg);
   border: 1.5px solid var(--au-line-2);
   border-radius: 12px;
   cursor: pointer;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.bulk-dropdown option {
-  background: var(--au-bg-800);
-  color: var(--au-text);
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
 
 .bulk-dropdown:focus {
-  border-color: var(--au-accent);
-  box-shadow: 0 0 0 4px rgba(245, 185, 58, 0.18);
+  border-color: var(--au-bg-600);
+  box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.12);
 }
 
 .bulk-upload-box {
-  margin: 18px 26px 0;
+  margin: 16px 26px 0;
   padding: 26px 20px;
   text-align: center;
-  background: rgba(255, 255, 255, 0.04);
-  border: 2px dashed rgba(167, 216, 196, 0.45);
+  background: #f7faf9;
+  border: 2px dashed #9db8ad;
   border-radius: 14px;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background .2s ease, border-color .2s ease;
 }
 
 .bulk-upload-box:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #fff8e6;
   border-color: var(--au-accent);
 }
 
 .bulk-upload-box h4 {
-  margin-bottom: 14px;
+  margin: 0 0 6px;
   font-size: 15px;
   font-weight: 700;
   color: var(--au-text);
+}
+
+.bulk-upload-box p {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--au-muted);
 }
 
 .bulk-upload-box input[type="file"] {
@@ -174,9 +171,9 @@
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
-  color: var(--au-text);
-  background: var(--au-bg-600);
-  border: 1px solid var(--au-line-2);
+  color: #fff;
+  background: var(--au-bg-700);
+  border: none;
   border-radius: 8px;
   cursor: pointer;
 }
@@ -192,20 +189,12 @@
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 8px 20px rgba(245, 185, 58, 0.25);
+  transition: transform .15s ease, background .2s ease, box-shadow .2s ease;
+  box-shadow: 0 8px 20px rgba(245, 185, 58, 0.30);
 }
 
-.upload-btn:hover:not(:disabled) {
-  background: var(--au-accent-dk);
-  transform: translateY(-1px);
-}
-
-.upload-btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  box-shadow: none;
-}
+.upload-btn:hover:not(:disabled) { background: var(--au-accent-dk); transform: translateY(-1px); }
+.upload-btn:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
 
 .bulk-upload-card::after {
   content: "Tip: upload a CSV file to add many users at once.";
@@ -214,8 +203,8 @@
   padding: 12px 14px;
   font-size: 12px;
   line-height: 1.5;
-  color: var(--au-text);
-  background: rgba(245, 185, 58, 0.12);
+  color: #5a4630;
+  background: rgba(245, 185, 58, 0.14);
   border-left: 4px solid var(--au-accent);
   border-radius: 8px;
 }
@@ -226,12 +215,19 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 18px;
-  padding: 26px;
+  padding: 22px 26px 26px;
 }
 
-.register-from form > * {
-  min-width: 0;
+.register-from form > * { min-width: 0; }
+
+/* NEW: field wrapper for label + input */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--au-text);
 }
+.field label span { color: #dc2626; }
 
 .register-from input,
 .register-from select {
@@ -240,30 +236,24 @@
   font-family: inherit;
   font-size: 14px;
   color: var(--au-text);
-  background: var(--au-bg-800);
+  background: var(--au-input-bg);
   border: 1.5px solid var(--au-line-2);
   border-radius: 12px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  color-scheme: dark;
+  transition: border-color .2s ease, box-shadow .2s ease;
+  color-scheme: light;
 }
 
-.register-from select option {
-  background: var(--au-bg-800);
-  color: var(--au-text);
-}
-
-.register-from input::placeholder {
-  color: rgba(167, 216, 196, 0.6);
-}
+.register-from input::placeholder { color: #8a9a94; }
 
 .register-from input:focus,
 .register-from select:focus {
-  border-color: var(--au-accent);
-  box-shadow: 0 0 0 4px rgba(245, 185, 58, 0.18);
+  background: var(--au-input-bg-focus);
+  border-color: var(--au-bg-600);
+  box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.12);
 }
 
-/* Full-width fields */
+/* Full-width fields — same names as your old CSS */
 .register-from form > input[name="name"],
 .register-from form > input[name="email"],
 .register-from form > input[name="password"],
@@ -277,7 +267,8 @@
 .register-from form > h4,
 .register-from form > .schedule-row,
 .register-from form > .schedule-add-btn,
-.register-from form > .submit-btn {
+.register-from form > .submit-btn,
+.register-from form > .field.full {
   grid-column: 1 / -1;
 }
 
@@ -286,17 +277,17 @@
   margin-top: -10px;
   font-size: 12px;
   font-weight: 600;
-  color: #fca5a5;
+  color: #dc2626;
 }
 
 /* Schedule */
 .register-from h4 {
-  margin-top: 8px;
+  margin: 8px 0 0;
   padding-bottom: 8px;
   font-size: 15px;
   font-weight: 800;
-  color: var(--au-accent);
-  border-bottom: 2px solid var(--au-line-2);
+  color: var(--au-bg-700);
+  border-bottom: 2px solid var(--au-line);
   width: 100%;
 }
 
@@ -306,38 +297,31 @@
   gap: 10px;
   align-items: center;
   padding: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: #f7faf9;
   border: 1px solid var(--au-line);
   border-radius: 12px;
 }
 
 .schedule-row input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--au-accent);
+  width: 18px; height: 18px;
+  accent-color: var(--au-bg-700);
   cursor: pointer;
 }
 
 .schedule-row input[type="time"],
-.schedule-row select {
-  padding: 9px 10px;
-  font-size: 13px;
-}
+.schedule-row select { padding: 9px 10px; font-size: 13px; }
 
 .schedule-row > button {
   padding: 8px 12px;
   font-size: 12px;
   font-weight: 600;
-  color: #fecaca;
-  background: rgba(220, 38, 38, 0.18);
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.10);
   border: none;
   border-radius: 8px;
   cursor: pointer;
 }
-
-.schedule-row > button:hover {
-  background: rgba(220, 38, 38, 0.35);
-}
+.schedule-row > button:hover { background: rgba(220, 38, 38, 0.18); }
 
 .schedule-add-btn {
   justify-self: start;
@@ -345,17 +329,13 @@
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
-  color: var(--au-bg-900);
-  background: var(--au-accent);
+  color: #fff;
+  background: var(--au-bg-700);
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.2s ease;
 }
-
-.schedule-add-btn:hover {
-  background: var(--au-accent-dk);
-}
+.schedule-add-btn:hover { background: var(--au-bg-600); }
 
 /* Submit */
 .submit-btn {
@@ -364,16 +344,15 @@
   font-family: inherit;
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.3px;
+  letter-spacing: .3px;
   color: var(--au-bg-900);
   background: var(--au-accent);
   border: none;
   border-radius: 14px;
   cursor: pointer;
   box-shadow: 0 12px 26px rgba(245, 185, 58, 0.28);
-  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
 }
-
 .submit-btn:hover {
   background: var(--au-accent-dk);
   transform: translateY(-2px);
@@ -383,7 +362,7 @@
 /* Register another user */
 .register-from > .toggle-btn {
   display: block;
-  margin: 26px;
+  margin: 0 26px 26px;
   width: calc(100% - 52px);
   padding: 14px 20px;
   font-family: inherit;
@@ -395,61 +374,31 @@
   border-radius: 12px;
   cursor: pointer;
 }
-
-.register-from > .toggle-btn:hover {
-  background: var(--au-accent-dk);
-}
+.register-from > .toggle-btn:hover { background: var(--au-accent-dk); }
 
 /* ---------- TOASTS ---------- */
-
 .Toastify__toast--success {
-  background: var(--au-bg-700);
+  background: #ffffff;
   color: var(--au-text);
   border-left: 4px solid var(--au-accent);
 }
-
 .Toastify__toast--error {
-  background: #7f1d1d;
-  color: var(--au-text);
+  background: #fef2f2;
+  color: #991b1b;
 }
 
-/* ---------- RESPONSIVE ---------- */
-
+/* ---------- RESPONSIVE — same breakpoints as old CSS ---------- */
 @media (max-width: 1100px) {
-  .background-div {
-    grid-template-columns: 1fr;
-  }
-
-  .bulk-upload-card {
-    position: static;
-  }
-
-  .schedule-row {
-    grid-template-columns: 1fr 1fr;
-  }
+  .background-div { grid-template-columns: 1fr; }
+  .bulk-upload-card { position: static; }
+  .schedule-row { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 640px) {
-  .background-div {
-    padding: 16px;
-    gap: 18px;
-  }
-
-  .register-from form {
-    grid-template-columns: 1fr;
-    padding: 18px;
-  }
-
-  .form-container2 .form-title {
-    padding: 18px;
-    font-size: 16px;
-  }
-
-  .bulk-dropdown,
-  .bulk-upload-box,
-  .bulk-upload-card::after {
-    margin-left: 18px;
-    margin-right: 18px;
-    width: calc(100% - 36px);
+  .background-div { padding: 16px; gap: 18px; }
+  .register-from form { grid-template-columns: 1fr; padding: 18px; }
+  .form-container2 .form-title { padding: 18px; font-size: 16px; }
+  .bulk-dropdown, .bulk-upload-box, .bulk-upload-card::after {
+    margin-left: 18px; margin-right: 18px; width: calc(100% - 36px);
   }
 }
