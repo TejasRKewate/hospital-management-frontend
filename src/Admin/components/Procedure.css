@@ -1,0 +1,43 @@
+
+*{box-sizing:border-box}
+:root{--green:#064e3b;--green-dark:#042e22;--amber:#f5b93a;--amber-dark:#e8a91f;--ink:#14251f;--muted:#6b7f7a;--line:#e8ecea;--white:#fff;--mint:#eff6f1;--red:#c0392b}
+.procedure-page{max-width:750px;margin:30px auto;padding:25px;background:rgba(255,255,255,.55);backdrop-filter:blur(4px);border-radius:16px;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+.procedure-card{ background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(6,78,59,.10);border:1px solid #eef2f0}
+.procedure-header{display:flex;align-items:center;gap:14px;background:var(--green);padding:20px 24px;border-bottom:3px solid var(--amber)}
+.procedure-header-icon{width:38px;height:38px;flex:0 0 38px;background:var(--amber);border-radius:10px;display:grid;place-items:center;font-size:20px;line-height:1}
+.procedure-header h2{margin:0;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.procedure-body{padding:22px 24px 24px}
+/* Bulk — on TOP in your JSX, styled as amber-tinted card */
+.procedure-bulk{margin-bottom:22px;background:#fff8e1;padding:20px;border-radius:12px;border:1px solid #ffe9a8}
+.procedure-bulk h3{color:#8a6d00;font-size:16px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.procedure-bulk h3::before{content:"📂";font-size:18px}
+.procedure-bulk p.procedure-hint{margin:0 0 14px;color:#6b7f7a;font-size:13.5px}
+.procedure-bulk p.procedure-hint b{color:#8a6d00}
+.procedure-file{width:100%;padding:10px;border:1.5px dashed #e8c87a;border-radius:10px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.procedure-file:focus{outline:none;border-color:var(--green)}
+.procedure-btn-gold{margin-top:15px;padding:12px 20px;background:var(--amber);color:var(--green-dark);border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:14.5px;box-shadow:0 8px 18px rgba(245,185,58,.28);transition:.2s}
+.procedure-btn-gold:hover{background:var(--amber-dark);transform:translateY(-1px)}
+.procedure-upload-msg{margin-top:12px;font-weight:600;font-size:14px}
+.procedure-upload-msg.success{color:var(--green)}
+.procedure-upload-msg.error{color:var(--red)}
+/* Form */
+.procedure-field{margin-bottom:18px}
+.procedure-field label{display:block;margin-bottom:6px;color:var(--ink);font-weight:600;font-size:14.5px}
+.procedure-field label span{color:var(--red)}
+.procedure-input,.procedure-textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdfc;color:var(--ink);font-size:15px;font-family:inherit;outline:none;transition:.2s}
+.procedure-textarea{resize:vertical;min-height:104px;line-height:1.5}
+.procedure-input:focus,.procedure-textarea:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(6,78,59,.12)}
+.procedure-input::placeholder,.procedure-textarea::placeholder{color:#8ea09b}
+.procedure-error{color:var(--red);margin-top:5px;font-size:14px}
+.procedure-message{ text-align:center;font-weight:600;font-size:15px;padding:13px;border-radius:10px;margin:0 0 14px}
+.procedure-message.success{background:var(--mint);border:1px solid #d9eadf;color:var(--green)}
+.procedure-message.error{background:#fff5f5;border:1px solid #ffcccc;color:var(--red)}
+/* Success state */
+.procedure-success{text-align:center;background:var(--mint);border:1px solid #d9eadf;border-radius:12px;padding:22px}
+.procedure-success p{margin:0 0 16px;font-weight:600;color:var(--green);font-size:16px}
+/* Buttons */
+.procedure-btn-primary{width:100%;padding:13px;border:none;cursor:pointer;background:var(--green);color:#fff;border-radius:10px;font-weight:700;font-size:15px;box-shadow:0 10px 20px rgba(6,78,59,.22);transition:.2s}
+.procedure-btn-primary:hover{background:var(--green-dark);transform:translateY(-1px)}
+.procedure-btn-add{padding:12px 20px;background:var(--amber);color:var(--green-dark);border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:14.5px;box-shadow:0 8px 18px rgba(245,185,58,.28);transition:.2s}
+.procedure-btn-add:hover{background:var(--amber-dark);transform:translateY(-1px)}
+@media(max-width:720px){.procedure-page{margin:16px 12px;padding:14px}.procedure-body{padding:16px}.procedure-header{padding:16px 18px}.procedure-header h2{font-size:18px}.procedure-btn-gold{width:100%}}
