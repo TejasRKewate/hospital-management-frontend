@@ -1,208 +1,48 @@
-/* ================= BASE CONTAINER ================= */
-
-.ref-container {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #f7f3ee;
-  padding: 20px;
-}
-
-/* ================= CARD ================= */
-
-.ref-card {
-  width: 100%;
-  max-width: 600px;
-  background: #FFFDF9;
-  padding: 25px;
-  border-radius: 14px;
-  box-shadow: 0 6px 18px rgba(139, 94, 60, 0.15);
-  border: 1px solid #E5D8CC;
-}
-
-/* ================= TITLE ================= */
-
-.ref-title {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #6B4F3A;
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-
-/* ================= TABS ================= */
-
-.ref-tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.ref-tabs button {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  background: #F1E7DE;
-  color: #6B4F3A;
-  font-weight: 600;
-  transition: 0.3s ease;
-}
-
-.ref-tabs button:hover {
-  background: #E5D8CC;
-}
-
-.ref-tabs .active {
-  background: #8B5E3C;
-  color: #FFFDF9;
-}
-
-/* ================= FORM ================= */
-
-.ref-form .input-group {
-  margin-bottom: 15px;
-}
-
-.ref-form label {
-  font-weight: 600;
-  font-size: 14px;
-  color: #6B4F3A;
-}
-
-.ref-form input,
-form select,
-.bulk-dropdown {
-  width: 100%;
-  padding: 10px;
-  margin-top: 5px;
-
-  border-radius: 8px;
-  border: 1px solid #D6C6B8;
-
-  background: #FFFDF9;
-  color: #4B3A2F;
-
-  font-size: 14px;
-  outline: none;
-  transition: 0.3s ease;
-}
-
-.ref-form input:focus,
-form select:focus,
-.bulk-dropdown:focus {
-  border-color: #8B5E3C;
-  box-shadow: 0 0 0 3px rgba(139, 94, 60, 0.15);
-}
-
-/* ================= ERROR ================= */
-
-.error {
-  color: #B22222;
-  font-size: 12px;
-  margin-top: 5px;
-}
-
-/* ================= BUTTONS ================= */
-
-.btn {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  margin-top: 10px;
-  transition: 0.3s ease;
-}
-
-.primary {
-  background: #8B5E3C;
-  color: #FFFDF9;
-}
-
-.primary:hover {
-  background: #6B4F3A;
-}
-
-.success {
-  background: #C89B3C;
-  color: #fff;
-}
-
-.success:hover {
-  background: #B8860B;
-}
-
-/* ================= MESSAGE ================= */
-
-.msg {
-  text-align: center;
-  margin-top: 10px;
-  font-weight: 600;
-  color: #6B4F3A;
-}
-
-/* ================= HINT ================= */
-
-.hint {
-  font-size: 12px;
-  color: #8B7D70;
-  margin-top: 10px;
-  text-align: center;
-}
-
-/* ================= BULK BOX ================= */
-
-.bulk-upload-box {
-  margin-top: 15px;
-  padding: 18px;
-
-  border: 1px dashed #D6C6B8;
-  background: #F7F3EE;
-
-  border-radius: 10px;
-  text-align: center;
-}
-
-.bulk-upload-box h4 {
-  margin-bottom: 10px;
-  color: #6B4F3A;
-}
-
-/* ================= FORM CONTAINER (if used elsewhere) ================= */
-
-.form-container2 {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-
-  padding: 20px;
-  margin: 20px auto;
-  width: 90%;
-  max-width: 800px;
-
-  background-color: #FFFDF9;
-  border-radius: 12px;
-
-  box-shadow: 0 4px 16px rgba(139, 94, 60, 0.12);
-  border: 1px solid #E5D8CC;
-
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-/* ================= MOBILE ================= */
-
-@media (max-width: 768px) {
-  .ref-card {
-    width: 95%;
-    padding: 18px;
-  }
-
-  .ref-tabs {
-    flex-direction: column;
-  }
-}
+/* ============================================================
+   AddReferralPartner — CarePlus
+   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
+   Same system as AddOperationTheatre / AddManualCharge
+   Header = #064E3B + amber bottom border, Icon = amber square
+   Tabs: Single Add | Bulk Upload
+   ============================================================ */
+*{box-sizing:border-box}
+:root{--green:#064e3b;--green-dark:#042e22;--amber:#f5b93a;--amber-dark:#e8a91f;--ink:#14251f;--muted:#6b7f7a;--line:#e8ecea;--white:#fff;--mint:#eff6f1;--red:#c0392b}
+.ref-container{max-width:600px;margin:40px auto;padding:25px;background:rgba(255,255,255,.55);backdrop-filter:blur(4px);border-radius:16px;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}
+.ref-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(6,78,59,.10);border:1px solid #eef2f0}
+/* Header — replaces plain .ref-title */
+.ref-title{display:flex;align-items:center;gap:14px;background:var(--green);padding:20px 24px;border-bottom:3px solid var(--amber);margin:0;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.ref-title::before{content:"🤝";width:38px;height:38px;flex:0 0 38px;background:var(--amber);border-radius:10px;display:grid;place-items:center;font-size:20px;line-height:1}
+/* Tabs */
+.ref-tabs{display:flex;gap:0;background:#f7faf8;border-bottom:1px solid var(--line);padding:0 12px}
+.ref-tabs button{flex:1;background:transparent;border:none;padding:14px 10px;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--muted);position:relative;transition:.2s;font-family:inherit}
+.ref-tabs button:hover{color:var(--green)}
+.ref-tabs button.active{color:var(--green)}
+.ref-tabs button.active::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;background:var(--amber);border-radius:3px 3px 0 0}
+/* Body — form + bulk share padding via wrapper */
+.ref-form,.ref-section{padding:22px 24px 24px}
+.ref-section{background:#fff8e1;border:1px solid #ffe9a8;border-radius:12px;margin:20px 24px 24px;padding:20px}
+.ref-section h4{color:#8a6d00;font-size:16px;font-weight:700;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.ref-section h4::before{content:"📂";font-size:18px}
+/* Inputs */
+.input-group{margin-bottom:18px}
+.input-group label{display:block;margin-bottom:6px;color:var(--ink);font-weight:600;font-size:14.5px}
+.input-group input,.ref-section input[type="file"]{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fbfdfc;color:var(--ink);font-size:15px;font-family:inherit;outline:none;transition:.2s}
+.input-group input:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 4px rgba(6,78,59,.12)}
+.input-group input::placeholder{color:#8ea09b}
+.ref-section input[type="file"]{border-style:dashed;border-color:#e8c87a;background:#fff;cursor:pointer;margin-bottom:14px}
+.ref-section input[type="file"]:focus{border-color:var(--green)}
+.error{color:var(--red);margin-top:5px;font-size:14px;display:block}
+.msg{text-align:center;font-weight:600;font-size:14.5px;padding:12px;border-radius:10px;margin:14px 0 0;background:var(--mint);border:1px solid #d9eadf;color:var(--green)}
+.ref-section .msg{background:#fff;border-color:#ffe9a8;color:#8a6d00}
+.hint{margin:12px 0 0;color:#6b7f7a;font-size:13.5px;text-align:center}
+.hint::before{content:"";}
+/* Buttons */
+.btn{width:100%;padding:13px;border:none;cursor:pointer;border-radius:10px;font-weight:700;font-size:15px;transition:.2s;font-family:inherit}
+.btn.primary{background:var(--amber);color:var(--green-dark);box-shadow:0 10px 20px rgba(6,78,59,.22)}
+.btn.primary:hover{background:var(--amber-dark);transform:translateY(-1px)}
+.btn.success{background:var(--amber);color:var(--green-dark);box-shadow:0 8px 18px rgba(245,185,58,.28)}
+.btn.success:hover{background:var(--amber-dark);transform:translateY(-1px)}
+/* Toastify — keep green */
+.Toastify__toast--success{background:var(--green)!important}
+.Toastify__toast--error{background:#c0392b!important}
+@media(max-width:720px){.ref-container{margin:16px 12px;padding:14px}.ref-form{padding:16px}.ref-section{margin:16px;padding:16px}.ref-title{padding:16px 18px;font-size:18px}}

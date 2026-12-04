@@ -1,265 +1,362 @@
+// import React, { useState } from 'react';
+// import axios from 'axios';
+
+// const AddOperationTheatre = () => {
+//   const [form, setForm] = useState({ name: '', status: 'Available' });
+//   const [errors, setErrors] = useState({});
+//   const [message, setMessage] = useState('');
+//   const [showForm, setShowForm] = useState(true);
+
+//   // 🔥 BULK STATES
+//   const [bulkFile, setBulkFile] = useState(null);
+//   const [bulkMessage, setBulkMessage] = useState('');
+
+//   const BASE_URL = process.env.REACT_APP_BASE_URL;
+
+//   const handleChange = (e) => {
+//     setForm({ ...form, [e.target.name]: e.target.value });
+//     setErrors({ ...errors, [e.target.name]: '' });
+//   };
+
+//   // ================= MANUAL SUBMIT =================
+//   const handleSubmit = async (e) => {
+//     e.preventDefault();
+//     setErrors({});
+//     setMessage('');
+
+//     try {
+//       const token = localStorage.getItem('jwt');
+
+//       const res = await axios.post(
+//         `${BASE_URL}/api/admin/operation-theaters`,
+//         form,
+//         {
+//           headers: {
+//             Authorization: `Bearer ${token}`,
+//             'Content-Type': 'application/json'
+//           }
+//         }
+//       );
+
+//       setMessage(res.data.message);
+//       setForm({ name: '', status: 'Available' });
+//       setShowForm(false);
+
+//     } catch (err) {
+//       const errorMsg = err.response?.data?.message || 'Something went wrong';
+//       if (errorMsg.toLowerCase().includes('already exists')) {
+//         setErrors({ name: errorMsg });
+//       } else {
+//         setMessage(errorMsg);
+//       }
+//     }
+//   };
+
+//   // ================= BULK FILE SELECT =================
+//   const handleFileChange = (e) => {
+//     setBulkFile(e.target.files[0]);
+//     setBulkMessage('');
+//   };
+
+//   // ================= BULK UPLOAD =================
+//   const handleBulkUpload = async () => {
+//     if (!bulkFile) {
+//       setBulkMessage("Please select a file");
+//       return;
+//     }
+
+//     try {
+//       const token = localStorage.getItem('jwt');
+//       const formData = new FormData();
+//       formData.append('file', bulkFile);
+
+//       const res = await axios.post(
+//         `${BASE_URL}/api/admin/operation-theater/bulk`,
+//         formData,
+//         {
+//           headers: {
+//             Authorization: `Bearer ${token}`,
+//             'Content-Type': 'multipart/form-data'
+//           }
+//         }
+//       );
+
+//       setBulkMessage(res.data.message);
+//       setBulkFile(null);
+
+//     } catch (err) {
+//       console.error(err);
+//       setBulkMessage(err.response?.data?.message || "Bulk upload failed");
+//     }
+//   };
+
+//   const toggleForm = () => {
+//     setShowForm(true);
+//     setErrors({});
+//     setMessage('');
+//   };
+
+//   return (
+//     // <div style={{
+//     //   maxWidth: '600px',
+//     //   margin: '40px auto',
+//     //   padding: '20px',
+//     //   background: '#fff',
+//     //   borderRadius: '8px',
+//     //   boxShadow: '0 0 10px rgba(0,0,0,0.1)'
+//     // }}>
+
+//     <div style={{
+//   maxWidth: '600px',
+//   margin: '40px auto',
+//   padding: '20px',
+//   background: '#FFFDF9',
+//   borderRadius: '12px',
+//   border: '1px solid #E5D8CC',
+//   boxShadow: '0 4px 16px rgba(139, 94, 60, 0.12)'
+// }}>
+
+
+//   <h2 style={{
+//   textAlign: 'center',
+//   color: '#6B4F3A'
+// }}>
+
+//       {/* <h2 style={{ textAlign: 'center' }}> */}
+
+
+//         Add Operation Theater</h2>
+
+//       {/* ================= BULK UPLOAD ================= */}
+//       {/* <div style={{
+//         marginBottom: '30px',
+//         padding: '15px',
+//         border: '1px dashed #ccc',
+//         borderRadius: '8px'
+//       }}> */}
+
+//       <div style={{
+//   marginBottom: '30px',
+//   padding: '15px',
+//   border: '1px dashed #E5D8CC',
+//   borderRadius: '10px',
+//   background: '#F7F3EE'
+// }}>
+
+//         <h4>Bulk Upload (Excel)</h4>
+
+//         <input
+//           type="file"
+//           accept=".xlsx, .xls, .csv"
+//           onChange={handleFileChange}
+//         />
+
+//         <button
+//           onClick={handleBulkUpload}
+//           style={{
+//             marginTop: '10px',
+//             padding: '8px 15px',
+//             // backgroundColor: '#28a745',
+
+//             backgroundColor: '#C89B3C',
+//             color: '#fff',
+//             border: 'none',
+//             borderRadius: '5px',
+//             cursor: 'pointer'
+//           }}
+//         >
+//           Upload File
+//         </button>
+
+//         {bulkMessage && (
+//           <p style={{
+//             marginTop: '10px',
+//             color: bulkMessage.toLowerCase().includes('success') ? 'green' : 'red'
+//           }}>
+//             {bulkMessage}
+//           </p>
+//         )}
+
+
+//       </div>
+
+//       {/* ================= MANUAL FORM ================= */}
+//       {!showForm ? (
+//         <>
+//           {message && (
+//             <p style={{ textAlign: 'center', color: '#6B4F3A', fontWeight: 'bold' }}>
+//               {message}
+//             </p>
+//           )}
+
+//           <div style={{ textAlign: 'center', marginTop: '15px' }}>
+//             <button onClick={toggleForm} style={{
+//               padding: '10px 20px',
+//               // backgroundColor: '#3498db',
+
+//               backgroundColor: '#C89B3C',
+//               color: '#fff',
+//               border: 'none',
+//               borderRadius: '6px',
+//               cursor: 'pointer'
+//             }}>
+//               + Add Another
+//             </button>
+//           </div>
+//         </>
+//       ) : (
+//         <form onSubmit={handleSubmit}>
+
+//           <div style={{ marginBottom: '15px' }}>
+//             <label>Name</label><br />
+//             <input
+//               type="text"
+//               name="name"
+//               value={form.name}
+//               onChange={handleChange}
+//               placeholder="Enter Operation Theater Name"
+//               // style={{ width: '100%', padding: '10px' }}
+
+//               style={{
+//   width: '100%',
+//   padding: '10px',
+//   border: '1px solid #D6C6B8',
+//   borderRadius: '8px',
+//   background: '#FFFDF9'
+// }}
+//             />
+//             {errors.name && (
+//               <div style={{ color: 'red', marginTop: '5px' }}>{errors.name}</div>
+//             )}
+//           </div>
+
+//           <div style={{ marginBottom: '15px' }}>
+//             <label>Status</label><br />
+//             <select
+//               name="status"
+//               value={form.status}
+//               onChange={handleChange}
+//               style={{ width: '100%', padding: '10px' }}
+//             >
+//               <option value="Available">Available</option>
+//               <option value="Occupied">Occupied</option>
+//               <option value="Maintenance">Maintenance</option>
+//             </select>
+//           </div>
+
+//           <button type="submit" style={{
+//             width: '100%',
+//             padding: '12px',
+//             // backgroundColor: '#007bff',
+//             backgroundColor: '#8B5E3C',
+//             color: '#fff',
+//             border: 'none',
+//             borderRadius: '5px'
+//           }}>
+//             Submit
+//           </button>
+
+//         </form>
+//       )}
+//     </div>
+//   );
+// };
+
+// export default AddOperationTheatre;
+
+
+
 import React, { useState } from 'react';
 import axios from 'axios';
+import "./AddOperationTheatre.css";
 
 const AddOperationTheatre = () => {
   const [form, setForm] = useState({ name: '', status: 'Available' });
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState('');
   const [showForm, setShowForm] = useState(true);
-
-  // 🔥 BULK STATES
   const [bulkFile, setBulkFile] = useState(null);
   const [bulkMessage, setBulkMessage] = useState('');
-
   const BASE_URL = process.env.REACT_APP_BASE_URL;
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    setErrors({ ...errors, [e.target.name]: '' });
-  };
+  const handleChange = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setErrors({ ...errors, [e.target.name]: '' }); };
 
-  // ================= MANUAL SUBMIT =================
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setErrors({});
-    setMessage('');
-
+    e.preventDefault(); setErrors({}); setMessage('');
     try {
       const token = localStorage.getItem('jwt');
-
-      const res = await axios.post(
-        `${BASE_URL}/api/admin/operation-theaters`,
-        form,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json'
-          }
-        }
-      );
-
+      const res = await axios.post(`${BASE_URL}/api/admin/operation-theaters`, form,
+        { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' } });
       setMessage(res.data.message);
       setForm({ name: '', status: 'Available' });
       setShowForm(false);
-
     } catch (err) {
       const errorMsg = err.response?.data?.message || 'Something went wrong';
-      if (errorMsg.toLowerCase().includes('already exists')) {
-        setErrors({ name: errorMsg });
-      } else {
-        setMessage(errorMsg);
-      }
+      if (errorMsg.toLowerCase().includes('already exists')) setErrors({ name: errorMsg });
+      else setMessage(errorMsg);
     }
   };
 
-  // ================= BULK FILE SELECT =================
-  const handleFileChange = (e) => {
-    setBulkFile(e.target.files[0]);
-    setBulkMessage('');
-  };
+  const handleFileChange = (e) => { setBulkFile(e.target.files[0]); setBulkMessage(''); };
 
-  // ================= BULK UPLOAD =================
   const handleBulkUpload = async () => {
-    if (!bulkFile) {
-      setBulkMessage("Please select a file");
-      return;
-    }
-
+    if (!bulkFile) { setBulkMessage("Please select a file"); return; }
     try {
       const token = localStorage.getItem('jwt');
-      const formData = new FormData();
-      formData.append('file', bulkFile);
-
-      const res = await axios.post(
-        `${BASE_URL}/api/admin/operation-theater/bulk`,
-        formData,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'multipart/form-data'
-          }
-        }
-      );
-
-      setBulkMessage(res.data.message);
-      setBulkFile(null);
-
-    } catch (err) {
-      console.error(err);
-      setBulkMessage(err.response?.data?.message || "Bulk upload failed");
-    }
+      const formData = new FormData(); formData.append('file', bulkFile);
+      const res = await axios.post(`${BASE_URL}/api/admin/operation-theater/bulk`, formData,
+        { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' } });
+      setBulkMessage(res.data.message); setBulkFile(null);
+    } catch (err) { console.error(err); setBulkMessage(err.response?.data?.message || "Bulk upload failed"); }
   };
 
-  const toggleForm = () => {
-    setShowForm(true);
-    setErrors({});
-    setMessage('');
-  };
+  const toggleForm = () => { setShowForm(true); setErrors({}); setMessage(''); };
+  const isSuccess = (m) => (m || "").toLowerCase().includes('success');
 
   return (
-    // <div style={{
-    //   maxWidth: '600px',
-    //   margin: '40px auto',
-    //   padding: '20px',
-    //   background: '#fff',
-    //   borderRadius: '8px',
-    //   boxShadow: '0 0 10px rgba(0,0,0,0.1)'
-    // }}>
+    <div className="ot-page">
+      <div className="ot-card">
+        <div className="ot-header">
+          <span className="ot-header-icon">🏥</span>
+          <h2>Add Operation Theater</h2>
+        </div>
+        <div className="ot-body">
+          <div className="ot-bulk">
+            <h4>Bulk Upload (Excel)</h4>
+            <p className="ot-hint">Upload .xlsx / .xls / .csv file with columns below.</p>
+            <input type="file" accept=".xlsx, .xls, .csv" onChange={ handleFileChange } className="ot-file" />
+            <button onClick={ handleBulkUpload } className="ot-btn-gold">Upload File</button>
+            { bulkMessage && <p className={ `ot-bulk-msg ${isSuccess(bulkMessage) ? 'success' : 'error'}` }>{ bulkMessage }</p> }
+            <p className="ot-hint" style={ { marginTop: 10 } }>Excel Format: <b>name | status</b></p>
+          </div>
 
-    <div style={{
-  maxWidth: '600px',
-  margin: '40px auto',
-  padding: '20px',
-  background: '#FFFDF9',
-  borderRadius: '12px',
-  border: '1px solid #E5D8CC',
-  boxShadow: '0 4px 16px rgba(139, 94, 60, 0.12)'
-}}>
-
-
-  <h2 style={{
-  textAlign: 'center',
-  color: '#6B4F3A'
-}}>
-
-      {/* <h2 style={{ textAlign: 'center' }}> */}
-        
-        
-        Add Operation Theater</h2>
-
-      {/* ================= BULK UPLOAD ================= */}
-      {/* <div style={{
-        marginBottom: '30px',
-        padding: '15px',
-        border: '1px dashed #ccc',
-        borderRadius: '8px'
-      }}> */}
-
-      <div style={{
-  marginBottom: '30px',
-  padding: '15px',
-  border: '1px dashed #E5D8CC',
-  borderRadius: '10px',
-  background: '#F7F3EE'
-}}>
-
-        <h4>Bulk Upload (Excel)</h4>
-
-        <input
-          type="file"
-          accept=".xlsx, .xls, .csv"
-          onChange={handleFileChange}
-        />
-
-        <button
-          onClick={handleBulkUpload}
-          style={{
-            marginTop: '10px',
-            padding: '8px 15px',
-            // backgroundColor: '#28a745',
-
-            backgroundColor: '#C89B3C',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '5px',
-            cursor: 'pointer'
-          }}
-        >
-          Upload File
-        </button>
-
-        {bulkMessage && (
-          <p style={{
-            marginTop: '10px',
-            color: bulkMessage.toLowerCase().includes('success') ? 'green' : 'red'
-          }}>
-            {bulkMessage}
-          </p>
-        )}
-
-        
+          { !showForm ? (
+            <div className="ot-success">
+              <p>{ message }</p>
+              <button onClick={ toggleForm } className="ot-btn-add">+ Add Another</button>
+            </div>
+          ) : (
+            <form onSubmit={ handleSubmit }>
+              { message && <p className={ `ot-message ${isSuccess(message) ? 'success' : 'error'}` }>{ message }</p> }
+              <div className="ot-field">
+                <label>Name <span>*</span></label>
+                <input type="text" name="name" value={ form.name } onChange={ handleChange } placeholder="Enter Operation Theater Name" className="ot-input" />
+                { errors.name && <div className="ot-error">{ errors.name }</div> }
+              </div>
+              <div className="ot-field">
+                <label>Status <span>*</span></label>
+                <select name="status" value={ form.status } onChange={ handleChange } className="ot-select">
+                  <option value="Available">Available</option>
+                  <option value="Occupied">Occupied</option>
+                  <option value="Maintenance">Maintenance</option>
+                </select>
+              </div>
+              <button type="submit" className="ot-btn-primary">Submit</button>
+            </form>
+          ) }
+        </div>
       </div>
-
-      {/* ================= MANUAL FORM ================= */}
-      {!showForm ? (
-        <>
-          {message && (
-            <p style={{ textAlign: 'center', color: '#6B4F3A', fontWeight: 'bold' }}>
-              {message}
-            </p>
-          )}
-
-          <div style={{ textAlign: 'center', marginTop: '15px' }}>
-            <button onClick={toggleForm} style={{
-              padding: '10px 20px',
-              // backgroundColor: '#3498db',
-
-              backgroundColor: '#C89B3C',
-              color: '#fff',
-              border: 'none',
-              borderRadius: '6px',
-              cursor: 'pointer'
-            }}>
-              + Add Another
-            </button>
-          </div>
-        </>
-      ) : (
-        <form onSubmit={handleSubmit}>
-
-          <div style={{ marginBottom: '15px' }}>
-            <label>Name</label><br />
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="Enter Operation Theater Name"
-              // style={{ width: '100%', padding: '10px' }}
-
-              style={{
-  width: '100%',
-  padding: '10px',
-  border: '1px solid #D6C6B8',
-  borderRadius: '8px',
-  background: '#FFFDF9'
-}}
-            />
-            {errors.name && (
-              <div style={{ color: 'red', marginTop: '5px' }}>{errors.name}</div>
-            )}
-          </div>
-
-          <div style={{ marginBottom: '15px' }}>
-            <label>Status</label><br />
-            <select
-              name="status"
-              value={form.status}
-              onChange={handleChange}
-              style={{ width: '100%', padding: '10px' }}
-            >
-              <option value="Available">Available</option>
-              <option value="Occupied">Occupied</option>
-              <option value="Maintenance">Maintenance</option>
-            </select>
-          </div>
-
-          <button type="submit" style={{
-            width: '100%',
-            padding: '12px',
-            // backgroundColor: '#007bff',
-            backgroundColor: '#8B5E3C',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '5px'
-          }}>
-            Submit
-          </button>
-
-        </form>
-      )}
     </div>
   );
 };
-
 export default AddOperationTheatre;
