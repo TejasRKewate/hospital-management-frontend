@@ -1,13 +1,4 @@
-/* ============================================================
-   RoomCategory — Create — CarePlus Variant
-   EXACT MATCH to VisitRoomCategory / Labour Room screenshots:
-   - Header bar = dark emerald #0A4A3A + gold bottom border #F2B705
-   - Icon = gold square #F5B921
-   - Card = white, 16px radius
-   - Inputs = white, #E8ECEA border, emerald focus
-   - Submit = emerald #0F766E, Upload = gold #F5B921
-    --al-accent:#f5b93a; --al-accent-dk:#d99a1e;
-   ============================================================ */
+
 * { box-sizing: border-box; }
 
 .roomcat-page{
@@ -88,12 +79,12 @@
 /* Buttons */
 .roomcat-btn-primary{
   width: 100%; padding: 13px; border: none; cursor: pointer;
-  background: #0F766E; color: #fff; border-radius: 10px;
+  background: #F2B705; color: #0A4A3A; border-radius: 10px;
   font-weight: 700; font-size: 15px;
   box-shadow: 0 10px 20px rgba(15,118,110,.22);
   transition: .2s;
 }
-.roomcat-btn-primary:hover{ background: #0A4A3A; transform: translateY(-1px); }
+.roomcat-btn-primary:hover{ background: #F5B921; transform: translateY(-1px); }
 .roomcat-btn-primary:active{ transform: translateY(0); }
 
 /* Bulk Upload — second card inside same page, like screenshot sections */

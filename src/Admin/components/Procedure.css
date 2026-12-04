@@ -36,8 +36,8 @@
 .procedure-success{text-align:center;background:var(--mint);border:1px solid #d9eadf;border-radius:12px;padding:22px}
 .procedure-success p{margin:0 0 16px;font-weight:600;color:var(--green);font-size:16px}
 /* Buttons */
-.procedure-btn-primary{width:100%;padding:13px;border:none;cursor:pointer;background:var(--green);color:#fff;border-radius:10px;font-weight:700;font-size:15px;box-shadow:0 10px 20px rgba(6,78,59,.22);transition:.2s}
-.procedure-btn-primary:hover{background:var(--green-dark);transform:translateY(-1px)}
+.procedure-btn-primary{width:100%;padding:13px;border:none;cursor:pointer;background:var(--amber);color:var(--green-dark);border-radius:10px;font-weight:700;font-size:15px;box-shadow:0 10px 20px rgba(6,78,59,.22);transition:.2s}
+.procedure-btn-primary:hover{background:var(--amber-dark);transform:translateY(-1px)}
 .procedure-btn-add{padding:12px 20px;background:var(--amber);color:var(--green-dark);border:none;border-radius:10px;cursor:pointer;font-weight:700;font-size:14.5px;box-shadow:0 8px 18px rgba(245,185,58,.28);transition:.2s}
 .procedure-btn-add:hover{background:var(--amber-dark);transform:translateY(-1px)}
 @media(max-width:720px){.procedure-page{margin:16px 12px;padding:14px}.procedure-body{padding:16px}.procedure-header{padding:16px 18px}.procedure-header h2{font-size:18px}.procedure-btn-gold{width:100%}}
