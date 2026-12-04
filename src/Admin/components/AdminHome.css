@@ -1,16 +1,4 @@
-/* ============================================================
-   AdminHome — UNIQUE BENTO LAYOUT — CarePlus
-   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
-   NEW STRUCTURE (same JSX classes, new layout):
-   - Sticky glass header
-   - Hero = split diagonal banner, green left + amber blob right
-   - Stats = BENTO grid (not 12 equal cards):
-     1st card = LARGE Revenue hero (green, spans 2 cols)
-     2nd card = WIDE Admitted (spans 2 cols)
-     Emergency = red-tinted alert card
-     Rest = compact cards
-   - Bottom = Quick Actions (left, 2 cols) + Hospital Info (right, green card)
-   ============================================================ */
+
 *{box-sizing:border-box}
 :root{
   --green:#064e3b; --green-dark:#042e22; --green-600:#0f766e;

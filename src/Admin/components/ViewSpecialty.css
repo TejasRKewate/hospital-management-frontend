@@ -1,9 +1,4 @@
-/* ==========================================================
-   ViewSpecialty.css — matches ViewDepartment.css / AddSpeciality.css
-   Palette: green (#064e3b) + amber (#f5b93a)
-   Works with ViewSpecialty.js as-is — no JSX change needed
-   NOTE: file is ViewSpecialty.css (your import), not ViewSpeciality.css
-   ========================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {

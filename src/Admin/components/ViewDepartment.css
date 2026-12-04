@@ -1,8 +1,4 @@
-/* ==========================================================
-   ViewDepartment.css — matches ViewUsers.css / AddSpeciality.css
-   Palette: green (#064e3b) + amber (#f5b93a)
-   Works with ViewDepartment.js as-is — no JSX change needed
-   ========================================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {

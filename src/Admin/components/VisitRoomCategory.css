@@ -1,14 +1,4 @@
-/* ============================================================
-   VisitRoomCategory — CarePlus Variant
-   EXACT MATCH to screenshots:
-   - Main bg = hospital photo + light mint overlay (from dashboard layout)
-   - Card = white, 16px radius
-   - Header bar = dark emerald #0A4A3A, gold bottom border #F2B705
-   - Icon = gold square #F5B921, 36x36, 10px radius
-   - Count badge = gold circle
-   - Table header = dark emerald, white text
-   - Buttons / accents = gold #F5B921
-   ============================================================ */
+
 * { box-sizing: border-box; }
 
 .visit-room-page{

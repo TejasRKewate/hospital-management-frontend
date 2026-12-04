@@ -1,13 +1,4 @@
-/* ============================================================
-   ViewOperationTheatre — Operation Theaters — CarePlus
-   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
-   Same system as ViewManualCharge / ViewProcedure
-   Header = #064E3B + amber bottom border, Icon = amber square
-   Status pills: Available = green, Occupied = red, Maintenance = amber
-   Covers existing classes: .ot-list-container .ot-list-title
-   .ot-list-error .ot-list-empty .ot-list-grid .ot-list-card
-   .ot-list-name .ot-status-pill — NO JSX change needed for CSS alone.
-   ============================================================ */
+
 *{box-sizing:border-box}
 :root{--green:#064e3b;--green-dark:#042e22;--amber:#f5b93a;--ink:#14251f;--muted:#6b7f7a;--line:#e8ecea;--white:#fff;--mint:#eff6f1}
 .ot-list-container{max-width:800px;margin:30px auto;padding:25px;background:rgba(255,255,255,.55);backdrop-filter:blur(4px);border-radius:16px;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}

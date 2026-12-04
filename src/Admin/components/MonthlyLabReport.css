@@ -1,9 +1,4 @@
-/* ============================================================
-   MonthlyLabReport — CarePlus
-   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
-   Same system as OPD / IPD / Ward / RoomCategory:
-   Header = #064E3B + amber bottom border
-   ============================================================ */
+
 *{box-sizing:border-box}
 :root{
   --green:#064e3b;

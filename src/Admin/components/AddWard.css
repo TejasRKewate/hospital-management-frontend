@@ -1,17 +1,4 @@
-/* ============================================================
-   AddWard — CarePlus
-   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
-   Same system as AddReferralPartner / AddOperationTheatre
-   Header = #064E3B + amber bottom border, Icon = amber square
-   Matches the commented JSX classes you pasted:
-   .addward-page .addward-card .addward-header .addward-body
-   .addward-field .addward-input .addward-select
-   .addward-beds-label .addward-bed-row .addward-bed-input
-   .addward-bed-select .addward-remove .addward-add
-   .addward-submit .addward-success
-   .addward-bulk .addward-hint .addward-file .addward-upload
-   .addward-upload-msg .addward-upload-errors
-   ============================================================ */
+
 *{box-sizing:border-box}
 :root{--green:#064e3b;--green-dark:#042e22;--amber:#f5b93a;--amber-dark:#e8a91f;--ink:#14251f;--muted:#6b7f7a;--line:#e8ecea;--white:#fff;--mint:#eff6f1;--red:#c0392b}
 .addward-page{max-width:850px;margin:30px auto;padding:25px;background:rgba(255,255,255,.55);backdrop-filter:blur(4px);border-radius:16px;font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink)}

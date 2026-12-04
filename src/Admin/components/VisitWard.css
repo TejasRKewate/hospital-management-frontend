@@ -1,9 +1,4 @@
-/* ============================================================
-   VisitWard — Ward List — CarePlus
-   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
-   Same system as RoomCategory / AddWard / VisitRoomCategory:
-   Header = #064E3B + amber bottom border, Icon = amber square
-   ============================================================ */
+
 *{box-sizing:border-box}
 :root{
   --green:#064e3b;
