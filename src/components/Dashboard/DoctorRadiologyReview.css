@@ -1,0 +1,333 @@
+/* ============================================================
+   DoctorRadiologyReview.css
+   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
+   Same system as DoctorDashboardHome / AddReferralPartner / AddOperationTheatre
+   ============================================================ */
+
+/* ---------- PAGE WRAPPER ---------- */
+.radiology-review-page {
+  background: #F6F8F6;
+  min-height: 100vh;
+  padding: 28px 0 40px;
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+.radiology-review-page .MuiContainer-root {
+  max-width: 1180px !important;
+}
+
+/* ---------- HEADER : #064E3B + AMBER BOTTOM BORDER ---------- */
+.radiology-review-header {
+  background: #064E3B;
+  border-bottom: 5px solid #F5B93A;
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+  box-shadow: 0 10px 28px rgba(6, 78, 59, 0.22);
+}
+
+/* Icon = AMBER SQUARE */
+.radiology-review-header-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  background: #F5B93A;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #064E3B;
+  font-size: 28px;
+}
+
+.radiology-review-header-icon svg {
+  font-size: 28px;
+  color: #064E3B;
+}
+
+.radiology-review-header-text h4,
+.radiology-review-header-title {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: 26px !important;
+  line-height: 1.2;
+  margin: 0 !important;
+}
+
+.radiology-review-header-text p,
+.radiology-review-header-subtitle {
+  color: #F5B93A !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 4px 0 0 !important;
+  letter-spacing: 0.2px;
+}
+
+/* ---------- STAT CARDS (optional - if you add counts) ---------- */
+.radiology-stats-grid {
+  margin-bottom: 26px !important;
+}
+
+.radiology-stat-card {
+  background: #ffffff;
+  border-radius: 16px !important;
+  border: 1px solid #E6EDE9;
+  border-top: 4px solid #F5B93A;
+  box-shadow: 0 6px 18px rgba(6, 78, 59, 0.08) !important;
+}
+
+.radiology-stat-card .MuiCardContent-root {
+  padding: 20px !important;
+}
+
+.radiology-stat-label {
+  color: #064E3B !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radiology-stat-label .stat-dot {
+  width: 10px;
+  height: 10px;
+  background: #F5B93A;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.radiology-stat-value {
+  color: #064E3B !important;
+  font-size: 34px !important;
+  font-weight: 800 !important;
+  line-height: 1;
+  margin-top: 10px !important;
+}
+
+.radiology-stat-sub {
+  color: #6B7A73 !important;
+  font-size: 12.5px !important;
+  margin-top: 6px !important;
+}
+
+/* ---------- TABLE CARD ---------- */
+.radiology-table-paper {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid #E6EDE9 !important;
+  border-top: 4px solid #F5B93A !important;
+  box-shadow: 0 6px 18px rgba(6, 78, 59, 0.08) !important;
+  overflow: hidden !important;
+}
+
+/* ---------- TABLE HEAD : GREEN ---------- */
+.radiology-table .MuiTableHead-root .MuiTableRow-root {
+  background: #064E3B !important;
+}
+
+.radiology-table .MuiTableHead-root .MuiTableCell-root {
+  background: #064E3B !important;
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 3px solid #F5B93A !important;
+  padding: 14px 16px !important;
+  white-space: nowrap;
+}
+
+/* ---------- TABLE BODY ---------- */
+.radiology-table .MuiTableBody-root .MuiTableRow-root {
+  border-bottom: 1px solid #E6EDE9 !important;
+  transition: background 0.15s ease;
+}
+
+.radiology-table .MuiTableBody-root .MuiTableRow-root:hover {
+  background: #F8FBF9 !important;
+}
+
+.radiology-table .MuiTableBody-root .MuiTableRow-root:last-child {
+  border-bottom: none !important;
+}
+
+.radiology-table .MuiTableBody-root .MuiTableCell-root {
+  color: #1A2E28 !important;
+  font-size: 14px !important;
+  padding: 14px 16px !important;
+  vertical-align: top;
+  border-bottom: 1px solid #EDEFF0 !important;
+}
+
+/* Patient name - bold green */
+.radiology-patient-name {
+  color: #064E3B !important;
+  font-weight: 800 !important;
+  font-size: 14.5px !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radiology-patient-name::before {
+  content: "";
+  width: 8px;
+  height: 24px;
+  background: #F5B93A;
+  border-radius: 4px;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Test type pill */
+.radiology-test-pill {
+  display: inline-block;
+  background: #E6F2EC;
+  border: 1px solid #064E3B;
+  color: #064E3B;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* Report text box */
+.radiology-report-text {
+  max-width: 350px;
+  color: #2A3F38 !important;
+  font-size: 13.5px !important;
+  line-height: 1.6;
+  background: #F8FBF9;
+  border: 1px solid #E6EDE9;
+  border-left: 4px solid #F5B93A;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Date */
+.radiology-date {
+  color: #064E3B !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
+  white-space: nowrap;
+}
+
+/* ---------- CHIPS - GREEN + AMBER ONLY ---------- */
+.radiology-chip.MuiChip-root {
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  border-radius: 20px !important;
+  height: 28px !important;
+}
+
+.radiology-chip.chip-reviewed,
+.radiology-chip.chip-completed {
+  background: #064E3B !important;
+  color: #fff !important;
+}
+
+.radiology-chip.chip-pending,
+.radiology-chip.chip-waiting {
+  background: #F5B93A !important;
+  color: #064E3B !important;
+}
+
+.radiology-chip.chip-reported {
+  background: #E6F2EC !important;
+  color: #064E3B !important;
+  border: 1px solid #064E3B !important;
+}
+
+/* Override MUI color prop */
+.radiology-table .MuiChip-colorSuccess {
+  background: #064E3B !important;
+  color: #fff !important;
+}
+.radiology-table .MuiChip-colorWarning {
+  background: #F5B93A !important;
+  color: #064E3B !important;
+}
+
+/* ---------- BUTTONS - GREEN + AMBER ONLY ---------- */
+/* Admit To IPD = AMBER (main action) */
+.radiology-btn-amber.MuiButton-root,
+.radiology-table .MuiButton-containedError {
+  background: #F5B93A !important;
+  color: #064E3B !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  box-shadow: 0 4px 12px rgba(245, 185, 58, 0.35) !important;
+  white-space: nowrap;
+}
+
+.radiology-btn-amber:hover,
+.radiology-table .MuiButton-containedError:hover {
+  background: #E8A91F !important;
+}
+
+/* Primary = GREEN */
+.radiology-btn-primary.MuiButton-root {
+  background: #064E3B !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+}
+
+/* Outlined = GREEN BORDER */
+.radiology-btn-outline.MuiButton-root {
+  border: 1.5px solid #064E3B !important;
+  color: #064E3B !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 7px 16px !important;
+  background: #fff !important;
+}
+
+/* ---------- EMPTY STATE ---------- */
+.radiology-empty {
+  background: #fff;
+  border: 1px dashed #F5B93A;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  color: #064E3B !important;
+  font-weight: 600 !important;
+  font-size: 14.5px !important;
+}
+
+.radiology-empty-row td {
+  text-align: center !important;
+  color: #064E3B !important;
+  font-weight: 600 !important;
+  padding: 28px !important;
+}
+
+/* ---------- TOAST ---------- */
+.Toastify__toast--success { background: #064E3B !important; }
+.Toastify__toast--error { background: #064E3B !important; border-left: 5px solid #F5B93A !important; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .radiology-review-header { padding: 18px; }
+  .radiology-review-header-title { font-size: 21px !important; }
+  .radiology-review-header-icon { width: 44px; height: 44px; min-width: 44px; }
+  .radiology-table-paper { overflow-x: auto !important; }
+  .radiology-table { min-width: 720px; }
+  .radiology-report-text { max-width: 260px; }
+}

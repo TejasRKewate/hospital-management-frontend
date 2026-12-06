@@ -1,0 +1,370 @@
+/* ============================================================
+   DoctorDashboardHome.css
+   Palette: GREEN #064E3B + AMBER #F5B93A ONLY
+   Same system as AddReferralPartner / AddOperationTheatre
+   ============================================================ */
+
+/* ---------- PAGE WRAPPER ---------- */
+.doctor-dashboard-page {
+  background: #F6F8F6;
+  min-height: 100vh;
+  padding: 28px 0 40px;
+  font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+}
+
+/* MUI Container override */
+.doctor-dashboard-page .MuiContainer-root {
+  max-width: 1180px !important;
+}
+
+/* ---------- HEADER : #064E3B + AMBER BOTTOM BORDER ---------- */
+.doctor-dashboard-header {
+  background: #064E3B;
+  border-bottom: 5px solid #F5B93A;
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+  box-shadow: 0 10px 28px rgba(6, 78, 59, 0.22);
+}
+
+/* Icon = AMBER SQUARE */
+.doctor-dashboard-header-icon {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  background: #F5B93A;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #064E3B;
+  font-size: 28px;
+}
+
+.doctor-dashboard-header-icon svg {
+  font-size: 28px;
+  color: #064E3B;
+}
+
+.doctor-dashboard-header-text h4,
+.doctor-dashboard-header-title {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  font-size: 26px !important;
+  line-height: 1.2;
+  margin: 0 !important;
+}
+
+.doctor-dashboard-header-text p,
+.doctor-dashboard-header-subtitle {
+  color: #F5B93A !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 4px 0 0 !important;
+  letter-spacing: 0.2px;
+}
+
+.doctor-dashboard-header .MuiTypography-h4 {
+  color: #fff !important;
+}
+
+/* ---------- STAT CARDS ---------- */
+.doctor-stats-grid {
+  margin-bottom: 28px !important;
+}
+
+.doctor-stat-card {
+  background: #ffffff;
+  border-radius: 16px !important;
+  border: 1px solid #E6EDE9;
+  border-top: 4px solid #F5B93A;
+  box-shadow: 0 6px 18px rgba(6, 78, 59, 0.08) !important;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.doctor-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(6, 78, 59, 0.14) !important;
+}
+
+.doctor-stat-card .MuiCardContent-root {
+  padding: 20px 20px 18px !important;
+}
+
+.doctor-stat-label {
+  color: #064E3B !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.doctor-stat-label .stat-dot {
+  width: 10px;
+  height: 10px;
+  background: #F5B93A;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.doctor-stat-value {
+  color: #064E3B !important;
+  font-size: 34px !important;
+  font-weight: 800 !important;
+  line-height: 1;
+  margin-top: 10px !important;
+}
+
+.doctor-stat-sub {
+  color: #6B7A73 !important;
+  font-size: 12.5px !important;
+  margin-top: 6px !important;
+}
+
+/* ---------- SECTION TITLE ---------- */
+.doctor-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #064E3B !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  margin: 28px 0 16px !important;
+}
+
+.doctor-section-title::before {
+  content: "";
+  width: 10px;
+  height: 26px;
+  background: #F5B93A;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.doctor-section-count {
+  background: #064E3B;
+  color: #F5B93A;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-left: 4px;
+}
+
+/* ---------- ACCORDION / LIST CARD ---------- */
+.doctor-accordion {
+  background: #ffffff !important;
+  border-radius: 14px !important;
+  border: 1px solid #E6EDE9 !important;
+  border-left: 5px solid #064E3B !important;
+  box-shadow: 0 4px 14px rgba(6, 78, 59, 0.07) !important;
+  margin-bottom: 14px !important;
+  overflow: hidden;
+}
+
+.doctor-accordion::before { display: none !important; }
+
+.doctor-accordion.Mui-expanded {
+  border-left-color: #F5B93A !important;
+  box-shadow: 0 8px 22px rgba(6, 78, 59, 0.12) !important;
+}
+
+.doctor-accordion .MuiAccordionSummary-root {
+  padding: 6px 18px;
+  min-height: 62px !important;
+}
+
+.doctor-accordion .MuiAccordionSummary-expandIconWrapper {
+  color: #064E3B;
+  background: #FFF7E0;
+  border: 1px solid #F5B93A;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.doctor-accordion .MuiAccordionSummary-expandIconWrapper.Mui-expanded {
+  background: #F5B93A;
+  color: #064E3B;
+}
+
+.doctor-accordion-title {
+  color: #064E3B !important;
+  font-weight: 800 !important;
+  font-size: 15.5px !important;
+}
+
+.doctor-accordion-sub {
+  color: #6B7A73;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- DETAILS PAPER ---------- */
+.doctor-details-paper {
+  background: #F8FBF9 !important;
+  border: 1px solid #E6EDE9 !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+  box-shadow: none !important;
+}
+
+.doctor-detail-row {
+  display: flex;
+  gap: 8px;
+  color: #1A2E28 !important;
+  font-size: 14px !important;
+  line-height: 1.9;
+}
+
+.doctor-detail-row strong {
+  color: #064E3B;
+  min-width: 92px;
+  font-weight: 700;
+}
+
+/* ---------- CHIPS ---------- */
+.doctor-chip.MuiChip-root {
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  border-radius: 20px !important;
+  height: 28px !important;
+}
+
+/* Confirmed */
+.doctor-chip.chip-confirmed {
+  background: #064E3B !important;
+  color: #fff !important;
+}
+/* Pending / Waiting */
+.doctor-chip.chip-pending,
+.doctor-chip.chip-waiting {
+  background: #F5B93A !important;
+  color: #064E3B !important;
+}
+/* Completed */
+.doctor-chip.chip-completed {
+  background: #E6F2EC !important;
+  color: #064E3B !important;
+  border: 1px solid #064E3B !important;
+}
+/* Rejected */
+.doctor-chip.chip-rejected {
+  background: #FDECEC !important;
+  color: #B42318 !important;
+  border: 1px solid #F5B93A !important;
+}
+
+/* Fallback for MUI color prop - force palette */
+.doctor-accordion .MuiChip-colorSuccess { background: #064E3B !important; color: #fff !important; }
+.doctor-accordion .MuiChip-colorWarning { background: #F5B93A !important; color: #064E3B !important; }
+.doctor-accordion .MuiChip-colorPrimary { background: #E6F2EC !important; color: #064E3B !important; border: 1px solid #064E3B; }
+.doctor-accordion .MuiChip-colorError { background: #fff !important; color: #064E3B !important; border: 1px solid #F5B93A !important; }
+
+/* ---------- BUTTONS - GREEN + AMBER ONLY ---------- */
+.doctor-btn-row {
+  margin-top: 18px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Primary = GREEN */
+.doctor-btn-primary.MuiButton-root,
+.doctor-accordion .MuiButton-containedPrimary {
+  background: #064E3B !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.25) !important;
+}
+.doctor-btn-primary:hover,
+.doctor-accordion .MuiButton-containedPrimary:hover { background: #053F30 !important; }
+
+/* Success / Confirm = GREEN */
+.doctor-btn-success.MuiButton-root,
+.doctor-accordion .MuiButton-containedSuccess {
+  background: #064E3B !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+}
+
+/* Amber = START CONSULTATION / SECONDARY */
+.doctor-btn-amber.MuiButton-root,
+.doctor-accordion .MuiButton-containedSecondary {
+  background: #F5B93A !important;
+  color: #064E3B !important;
+  font-weight: 800 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  box-shadow: 0 4px 12px rgba(245, 185, 58, 0.35) !important;
+}
+.doctor-btn-amber:hover,
+.doctor-accordion .MuiButton-containedSecondary:hover { background: #E8A91F !important; }
+
+/* Outlined = GREEN BORDER */
+.doctor-btn-outline.MuiButton-root,
+.doctor-accordion .MuiButton-outlined {
+  border: 1.5px solid #064E3B !important;
+  color: #064E3B !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 7px 16px !important;
+  background: #fff !important;
+}
+.doctor-btn-outline:hover,
+.doctor-accordion .MuiButton-outlined:hover { background: #E6F2EC !important; }
+
+/* Reject = OUTLINED AMBER BORDER, GREEN TEXT (keeps palette) */
+.doctor-btn-reject.MuiButton-root,
+.doctor-accordion .MuiButton-outlinedError {
+  border: 1.5px solid #F5B93A !important;
+  color: #064E3B !important;
+  font-weight: 700 !important;
+  text-transform: none !important;
+  border-radius: 10px !important;
+  padding: 7px 16px !important;
+  background: #fff !important;
+}
+
+/* ---------- EMPTY STATE ---------- */
+.doctor-empty {
+  background: #fff;
+  border: 1px dashed #F5B93A;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  color: #064E3B !important;
+  font-weight: 600 !important;
+  font-size: 14.5px !important;
+}
+
+/* ---------- TOAST ---------- */
+.Toastify__toast--success { background: #064E3B !important; }
+.Toastify__toast--error { background: #064E3B !important; border-left: 5px solid #F5B93A !important; }
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .doctor-dashboard-header { padding: 18px; flex-direction: row; }
+  .doctor-dashboard-header-title { font-size: 21px !important; }
+  .doctor-dashboard-header-icon { width: 44px; height: 44px; min-width: 44px; }
+  .doctor-stat-value { font-size: 28px !important; }
+  .doctor-btn-row .MuiButton-root { flex: 1 1 45%; }
+}
