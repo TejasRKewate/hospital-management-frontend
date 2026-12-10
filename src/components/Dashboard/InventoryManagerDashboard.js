@@ -1,194 +1,526 @@
-import React, { useState } from 'react';
-import {
-  AppBar, Toolbar, Typography, Box, Drawer, List, ListItem, ListItemText,
-  CssBaseline, Divider, Avatar, ListItemIcon, IconButton, useMediaQuery
-} from '@mui/material';
-import ReceiptLongIcon from '@mui/icons-material/ReceiptLong'; // For transactions
-import EventNoteIcon from '@mui/icons-material/EventNote';     // For history/logs
-import LocalPharmacyIcon from '@mui/icons-material/LocalPharmacy'; // For inventory list
+// import React, { useState } from 'react';
+// import {
+//   AppBar, Toolbar, Typography, Box, Drawer, List, ListItem, ListItemText,
+//   CssBaseline, Divider, Avatar, ListItemIcon, IconButton, useMediaQuery
+// } from '@mui/material';
+// import ReceiptLongIcon from '@mui/icons-material/ReceiptLong'; // For transactions
+// import EventNoteIcon from '@mui/icons-material/EventNote';     // For history/logs
+// import LocalPharmacyIcon from '@mui/icons-material/LocalPharmacy'; // For inventory list
+
+// import {
+//   Home as HomeIcon, Person as PersonIcon, Settings as SettingsIcon,
+//   Logout as LogoutIcon, Menu as MenuIcon,
+//   AssignmentInd as ReceptionIcon,
+//   LocalPharmacy as PharmacyIcon,
+//   Hotel as IpdIcon,
+//   Science as LabIcon,
+//   EventNote as OpdIcon,
+//   ReceiptLong as BillingIcon,
+//   BabyChangingStation as OtIcon
+// } from '@mui/icons-material';
+// import MedicalInformationIcon from '@mui/icons-material/MedicalInformation';
+// import { useTheme } from '@mui/material/styles';
+// import { useNavigate } from 'react-router-dom';
+// import { Outlet } from 'react-router-dom';
+// import { toast, ToastContainer } from 'react-toastify';
+// import 'react-toastify/dist/ReactToastify.css';
+
+
+// const drawerWidth = 260;
+
+// const menuItems = [
+//   { text: 'Home', icon: <HomeIcon /> },
+//   { text: 'Profile', icon: <PersonIcon /> },
+//   { text: 'Settings', icon: <SettingsIcon /> },
+//   { text: 'Logout', icon: <LogoutIcon /> },
+// ];
+
+// const InventoryManagerDashboard = () => {
+//   const [mobileOpen, setMobileOpen] = useState(false);
+//   const theme = useTheme();
+//   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
+// const navigate = useNavigate();
+
+// const handleNav = (path) => {
+//   const token = localStorage.getItem('jwt');
+//   if (token && token !== "null") {
+//     navigate(path);
+//     if (isMobile) setMobileOpen(false);
+//   } else {
+//     toast.error("Please login first.");
+//   }
+// };
+
+
+// const drawerContent = (
+//   <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+//     {/* Profile */}
+//     <Box sx={{ textAlign: 'center', p: 2, pt: 3 }}>
+//     </Box>
+
+//     <Divider sx={{ my: 2 }} />
+
+//     {/* Navigation Modules */}
+//     <Box sx={{ flexGrow: 1 }}>
+
+//      <List>
+//   {/* Inventory Form */}
+//   <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/InventoryForm")}>
+//     <ListItemIcon sx={{ minWidth: 36 }}><MedicalInformationIcon /></ListItemIcon>
+//     <ListItemText primary="Inventory Form" primaryTypographyProps={{ fontWeight: 500 }} />
+//   </ListItem>
+
+//   {/* Inventory List */}
+//   <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/InventoryList")}>
+//     <ListItemIcon sx={{ minWidth: 36 }}><PharmacyIcon /></ListItemIcon>
+//     <ListItemText primary="Inventory List" primaryTypographyProps={{ fontWeight: 500 }} />
+//   </ListItem>
+
+//   {/* Record Transaction */}
+//   <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/RecordTransactionForm")}>
+//     <ListItemIcon sx={{ minWidth: 36 }}><ReceiptLongIcon /></ListItemIcon>
+//     <ListItemText primary="Record Transaction" primaryTypographyProps={{ fontWeight: 500 }} />
+//   </ListItem>
+
+//   {/* Transaction History */}
+//   <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/TransactionHistoryForm")}>
+//     <ListItemIcon sx={{ minWidth: 36 }}><EventNoteIcon /></ListItemIcon>
+//     <ListItemText primary="Transaction History" primaryTypographyProps={{ fontWeight: 500 }} />
+//   </ListItem>
+
+//   {/* Settings */}
+ 
+// </List>
+
+//     </Box>
+
+//     {/* Logout fixed at bottom */}
+   
+//   </Box>
+// );
+
+
+//   return (
+//     <Box sx={{ display: 'flex', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
+//       <CssBaseline />
+
+//       {/* AppBar */}
+//    <AppBar position="fixed" sx={{ zIndex: 1201, backgroundColor: 'purple' }}>
+//   <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
+//     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+//       {isMobile && (
+//         <IconButton color="inherit" onClick={() => setMobileOpen(prev => !prev)} edge="start">
+//           <MenuIcon />
+//         </IconButton>
+//       )}
+
+//       {!isMobile && (
+//         <>
+//           <img
+//             src="https://cdn-icons-png.flaticon.com/512/2967/2967350.png"
+//             alt="Hospital Logo"
+//             style={{ width: 40, height: 40 }}
+//           />
+//           <Typography variant="h6" noWrap>
+//             Hospital Management System
+//           </Typography>
+//         </>
+//       )}
+//     </Box>
+//       <Box sx={{ display: 'flex', alignItems: 'center' }}>
+//             <IconButton
+//               color="inherit"
+//               onClick={() => {
+//                 localStorage.removeItem("jwt");
+//                 window.location.href = "/";
+//               }}
+//               edge="end"
+//               title="Logout"
+//             >
+//               <LogoutIcon />
+//             </IconButton>
+//           </Box>
+//   </Toolbar>
+// </AppBar>
+
+
+
+//       {/* Sidebar - Responsive */}
+//       <Box component="nav">
+//         <Drawer
+//           variant={isMobile ? 'temporary' : 'permanent'}
+//           open={isMobile ? mobileOpen : true}
+//           onClose={() => setMobileOpen(false)}
+//           ModalProps={{ keepMounted: true }}
+//           sx={{
+//             display: { xs: 'block', md: 'block', textAlign: 'center', p: 2, pt: 6  },
+//             '& .MuiDrawer-paper': {
+//               width: drawerWidth,
+//               boxSizing: 'border-box',
+//               background: 'rgba(255,255,255,0.95)',
+//               backdropFilter: 'blur(10px)',
+//               borderRight: '1px solid #e0e0e0',
+//                 paddingTop: '64px',
+//             },
+//           }}
+//         >
+//           {drawerContent}
+//         </Drawer>
+//       </Box>
+
+//       {/* Main Content */}
+//       <Box
+//   component="main"
+//   sx={{
+//     flexGrow: 1,
+//     p: 3,
+//     ml: { md: `${drawerWidth}px` }, // Add this
+//   }}
+// >
+
+//         <Toolbar />
+       
+//         <Typography variant="body1" sx={{ mb: 2 }}>
+//          Hospital Management System
+//         </Typography>
+
+//          <Outlet />
+//       </Box>
+//       <ToastContainer position="top-right" autoClose={3000} />
+//     </Box>
+//   );
+// };
+
+// export default  InventoryManagerDashboard ;
+
+
+
+import React, { useState } from "react";
 
 import {
-  Home as HomeIcon, Person as PersonIcon, Settings as SettingsIcon,
-  Logout as LogoutIcon, Menu as MenuIcon,
-  AssignmentInd as ReceptionIcon,
+  AppBar,
+  Toolbar,
+  Typography,
+  Box,
+  Drawer,
+  List,
+  ListItem,
+  ListItemText,
+  CssBaseline,
+  Divider,
+  ListItemIcon,
+  IconButton,
+  useMediaQuery,
+  Tooltip
+} from "@mui/material";
+
+import {
+  Home as HomeIcon,
+  Menu as MenuIcon,
+  Logout as LogoutIcon,
   LocalPharmacy as PharmacyIcon,
-  Hotel as IpdIcon,
-  Science as LabIcon,
-  EventNote as OpdIcon,
   ReceiptLong as BillingIcon,
-  BabyChangingStation as OtIcon
-} from '@mui/icons-material';
-import MedicalInformationIcon from '@mui/icons-material/MedicalInformation';
-import { useTheme } from '@mui/material/styles';
-import { useNavigate } from 'react-router-dom';
-import { Outlet } from 'react-router-dom';
-import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+  EventNote as HistoryIcon
+} from "@mui/icons-material";
 
+import MedicalInformationIcon from "@mui/icons-material/MedicalInformation";
+
+import { useTheme } from "@mui/material/styles";
+import { useNavigate, useLocation, Outlet } from "react-router-dom";
+
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+import "./InventoryManagerDashboard.css";
 
 const drawerWidth = 260;
 
-const menuItems = [
-  { text: 'Home', icon: <HomeIcon /> },
-  { text: 'Profile', icon: <PersonIcon /> },
-  { text: 'Settings', icon: <SettingsIcon /> },
-  { text: 'Logout', icon: <LogoutIcon /> },
+const navigationItems = [
+  {
+    text: "Inventory Form",
+    path: "/inventoryManager-dashboard/InventoryForm",
+    icon: <MedicalInformationIcon />
+  },
+  {
+    text: "Inventory List",
+    path: "/inventoryManager-dashboard/InventoryList",
+    icon: <PharmacyIcon />
+  },
+  {
+    text: "Record Transaction",
+    path: "/inventoryManager-dashboard/RecordTransactionForm",
+    icon: <BillingIcon />
+  },
+  {
+    text: "Transaction History",
+    path: "/inventoryManager-dashboard/TransactionHistoryForm",
+    icon: <HistoryIcon />
+  }
 ];
 
 const InventoryManagerDashboard = () => {
+
   const [mobileOpen, setMobileOpen] = useState(false);
+
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
-const navigate = useNavigate();
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
-const handleNav = (path) => {
-  const token = localStorage.getItem('jwt');
-  if (token && token !== "null") {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Navigation
+  const handleNav = (path) => {
+
+    const token = localStorage.getItem("jwt");
+
+    if (!token || token === "null" || token === "undefined") {
+      toast.error("Please login first.");
+      navigate("/");
+      return;
+    }
+
     navigate(path);
-    if (isMobile) setMobileOpen(false);
-  } else {
-    toast.error("Please login first.");
-  }
-};
 
+    if (isMobile) {
+      setMobileOpen(false);
+    }
+  };
 
-const drawerContent = (
-  <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-    {/* Profile */}
-    <Box sx={{ textAlign: 'center', p: 2, pt: 3 }}>
-    </Box>
+  // Logout
+  const handleLogout = () => {
+    localStorage.removeItem("jwt");
+    navigate("/", { replace: true });
+  };
 
-    <Divider sx={{ my: 2 }} />
+  // Sidebar
+  const drawerContent = (
 
-    {/* Navigation Modules */}
-    <Box sx={{ flexGrow: 1 }}>
+    <Box className="dashboard-sidebar-content">
 
-     <List>
-  {/* Inventory Form */}
-  <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/InventoryForm")}>
-    <ListItemIcon sx={{ minWidth: 36 }}><MedicalInformationIcon /></ListItemIcon>
-    <ListItemText primary="Inventory Form" primaryTypographyProps={{ fontWeight: 500 }} />
-  </ListItem>
+      {/* Sidebar Header */}
 
-  {/* Inventory List */}
-  <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/InventoryList")}>
-    <ListItemIcon sx={{ minWidth: 36 }}><PharmacyIcon /></ListItemIcon>
-    <ListItemText primary="Inventory List" primaryTypographyProps={{ fontWeight: 500 }} />
-  </ListItem>
+      <Box className="sidebar-profile">
 
-  {/* Record Transaction */}
-  <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/RecordTransactionForm")}>
-    <ListItemIcon sx={{ minWidth: 36 }}><ReceiptLongIcon /></ListItemIcon>
-    <ListItemText primary="Record Transaction" primaryTypographyProps={{ fontWeight: 500 }} />
-  </ListItem>
+        <Box className="sidebar-brand-icon">
+          <HomeIcon />
+        </Box>
 
-  {/* Transaction History */}
-  <ListItem button sx={{ px: 3, cursor: 'pointer' }} onClick={() => handleNav("/inventoryManager-dashboard/TransactionHistoryForm")}>
-    <ListItemIcon sx={{ minWidth: 36 }}><EventNoteIcon /></ListItemIcon>
-    <ListItemText primary="Transaction History" primaryTypographyProps={{ fontWeight: 500 }} />
-  </ListItem>
-
-  {/* Settings */}
- 
-</List>
-
-    </Box>
-
-    {/* Logout fixed at bottom */}
-   
-  </Box>
-);
-
-
-  return (
-    <Box sx={{ display: 'flex', backgroundColor: '#f4f6f8', minHeight: '100vh' }}>
-      <CssBaseline />
-
-      {/* AppBar */}
-   <AppBar position="fixed" sx={{ zIndex: 1201, backgroundColor: 'purple' }}>
-  <Toolbar sx={{ display: 'flex', justifyContent: 'space-between' }}>
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-      {isMobile && (
-        <IconButton color="inherit" onClick={() => setMobileOpen(prev => !prev)} edge="start">
-          <MenuIcon />
-        </IconButton>
-      )}
-
-      {!isMobile && (
-        <>
-          <img
-            src="https://cdn-icons-png.flaticon.com/512/2967/2967350.png"
-            alt="Hospital Logo"
-            style={{ width: 40, height: 40 }}
-          />
-          <Typography variant="h6" noWrap>
-            Hospital Management System
-          </Typography>
-        </>
-      )}
-    </Box>
-      <Box sx={{ display: 'flex', alignItems: 'center' }}>
-            <IconButton
-              color="inherit"
-              onClick={() => {
-                localStorage.removeItem("jwt");
-                window.location.href = "/";
-              }}
-              edge="end"
-              title="Logout"
-            >
-              <LogoutIcon />
-            </IconButton>
-          </Box>
-  </Toolbar>
-</AppBar>
-
-
-
-      {/* Sidebar - Responsive */}
-      <Box component="nav">
-        <Drawer
-          variant={isMobile ? 'temporary' : 'permanent'}
-          open={isMobile ? mobileOpen : true}
-          onClose={() => setMobileOpen(false)}
-          ModalProps={{ keepMounted: true }}
-          sx={{
-            display: { xs: 'block', md: 'block', textAlign: 'center', p: 2, pt: 6  },
-            '& .MuiDrawer-paper': {
-              width: drawerWidth,
-              boxSizing: 'border-box',
-              background: 'rgba(255,255,255,0.95)',
-              backdropFilter: 'blur(10px)',
-              borderRight: '1px solid #e0e0e0',
-                paddingTop: '64px',
-            },
-          }}
-        >
-          {drawerContent}
-        </Drawer>
-      </Box>
-
-      {/* Main Content */}
-      <Box
-  component="main"
-  sx={{
-    flexGrow: 1,
-    p: 3,
-    ml: { md: `${drawerWidth}px` }, // Add this
-  }}
->
-
-        <Toolbar />
-       
-        <Typography variant="body1" sx={{ mb: 2 }}>
-         Hospital Management System
+        <Typography variant="h6">
+          Inventory Manager
         </Typography>
 
-         <Outlet />
+        <Typography variant="caption">
+          Hospital Management System
+        </Typography>
+
       </Box>
-      <ToastContainer position="top-right" autoClose={3000} />
+
+      <Divider />
+
+      {/* Navigation */}
+
+      <Box className="sidebar-menu">
+
+        <Typography className="sidebar-label">
+          MAIN MENU
+        </Typography>
+
+        <List>
+
+          {navigationItems.map((item) => {
+
+            const active = location.pathname === item.path;
+
+            return (
+
+              <ListItem
+                key={item.path}
+                disablePadding
+                className={active ? "active-menu" : ""}
+                onClick={() => handleNav(item.path)}
+              >
+
+                <ListItemIcon>
+                  {item.icon}
+                </ListItemIcon>
+
+                <ListItemText
+                  primary={item.text}
+                />
+
+              </ListItem>
+
+            );
+
+          })}
+
+        </List>
+
+      </Box>
+
+      <Box className="sidebar-bottom">
+
+        <Divider />
+
+        <List>
+
+          <ListItem
+            disablePadding
+            onClick={handleLogout}
+            className="logout-menu"
+          >
+
+            <ListItemIcon>
+              <LogoutIcon />
+            </ListItemIcon>
+
+            <ListItemText primary="Logout" />
+
+          </ListItem>
+
+        </List>
+
+      </Box>
+
     </Box>
+
   );
+
+  return (
+
+    <Box className="dashboard-layout">
+
+      <CssBaseline />
+
+      {/* TOP NAVBAR */}
+
+      <AppBar
+        position="fixed"
+        className="dashboard-navbar"
+        elevation={0}
+      >
+
+        <Toolbar className="dashboard-toolbar">
+
+          <Box className="dashboard-brand">
+
+            {isMobile && (
+
+              <IconButton
+                color="inherit"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="dashboard-menu-button"
+              >
+                <MenuIcon />
+              </IconButton>
+
+            )}
+
+            <img
+              src="https://cdn-icons-png.flaticon.com/512/2967/2967350.png"
+              alt="Hospital Logo"
+              className="dashboard-logo"
+            />
+
+            <Typography className="dashboard-brand-title">
+              Hospital Management System
+            </Typography>
+
+          </Box>
+
+          <Box className="dashboard-navbar-actions">
+
+            <Tooltip title="Logout">
+
+              <IconButton onClick={handleLogout}>
+                <LogoutIcon />
+              </IconButton>
+
+            </Tooltip>
+
+          </Box>
+
+        </Toolbar>
+
+      </AppBar>
+
+      {/* SIDEBAR */}
+
+      <Box component="nav">
+
+        <Drawer
+          variant={isMobile ? "temporary" : "permanent"}
+          open={isMobile ? mobileOpen : true}
+          onClose={() => setMobileOpen(false)}
+          ModalProps={{
+            keepMounted: true
+          }}
+          className="dashboard-sidebar"
+          sx={{
+            "& .MuiDrawer-paper": {
+              width: drawerWidth,
+              boxSizing: "border-box"
+            }
+          }}
+        >
+
+          {drawerContent}
+
+        </Drawer>
+
+      </Box>
+
+      {/* MAIN CONTENT */}
+
+      <Box
+        component="main"
+        className="dashboard-main"
+        sx={{
+          width: {
+            md: `calc(100% - ${drawerWidth}px)`
+          }
+        }}
+      >
+
+        <Toolbar />
+
+        <Box className="dashboard-content">
+
+          <Box className="dashboard-page-header">
+
+            <Box>
+
+              <Typography className="dashboard-page-title">
+                Inventory Management
+              </Typography>
+
+              <Typography className="dashboard-page-subtitle">
+                Manage inventory, stock and transactions.
+              </Typography>
+
+            </Box>
+
+          </Box>
+
+          <Box className="dashboard-outlet">
+
+            <Outlet />
+
+          </Box>
+
+        </Box>
+
+      </Box>
+
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+      />
+
+    </Box>
+
+  );
+
 };
 
-export default  InventoryManagerDashboard ;
+export default InventoryManagerDashboard;
