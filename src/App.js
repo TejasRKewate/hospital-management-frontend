@@ -492,6 +492,7 @@ import SocketContext from './context/SocketContext';
 // Toast Notifications
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import DashboardHome from './components/Dashboard/LabDashboardHome.js';
 
 
 const App = () => {
@@ -829,7 +830,7 @@ const App = () => {
           element={<LabDashboard />}
         >
 
-          <Route index element={<AllTests />} />
+          <Route index element={<DashboardHome />} />
 
           <Route path="tests" element={<AllTests />} />
 

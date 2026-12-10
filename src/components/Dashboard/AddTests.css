@@ -1,0 +1,457 @@
+/* AddTests.css - Scoped under .add-test (Green & Amber Theme) */
+.add-test {
+  --g900: #0B3D2E;
+  --g800: #0F5C44;
+  --g600: #10B981;
+  --g100: #D1FAE5;
+  --g50: #ECFDF5;
+  --a600: #D97706;
+  --a500: #F59E0B;
+  --a400: #FBBF24;
+  --a100: #FEF3C7;
+  --a50: #FFFBEB;
+  --text: #101828;
+  --muted: #667085;
+  --line: #E6E8E0;
+  --card: #FFFFFF;
+  --r: 16px;
+  --sh: 0 2px 10px rgba(11, 61, 46, 0.06);
+
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+  font-family: inherit;
+  animation: at-fade 0.25s ease;
+}
+
+@keyframes at-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Header */
+.add-test .head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.add-test .head h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--g900);
+  letter-spacing: -0.4px;
+}
+
+.add-test .head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.add-test .btn-ghost {
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 13.5px;
+  background: var(--card);
+  color: var(--g900);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.add-test .btn-ghost:hover {
+  border-color: var(--g600);
+  background: var(--g50);
+  color: var(--g800);
+}
+
+/* Two-Column Page Layout */
+.add-test .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* Cards */
+.add-test .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 22px;
+  box-shadow: var(--sh);
+}
+
+.add-test .form-card {
+  border-top: 4px solid var(--g800);
+}
+
+.add-test .preview {
+  position: sticky;
+  top: 84px;
+  border-top: 4px solid var(--a500);
+}
+
+.add-test .card-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #F0F1EC;
+}
+
+.add-test .card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.add-test .card-icon-green {
+  background: var(--g50);
+  border: 1px solid var(--g100);
+}
+
+.add-test .card-icon-amber {
+  background: var(--a50);
+  border: 1px solid var(--a100);
+}
+
+.add-test .card-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+  color: var(--g900);
+}
+
+.add-test .card-head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Two-Column Form Grid */
+.add-test .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.add-test .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.add-test .field.full {
+  grid-column: 1 / -1;
+}
+
+.add-test label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--g900);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.add-test label b {
+  color: var(--a600);
+}
+
+.add-test .hint {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.add-test input,
+.add-test select,
+.add-test textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  outline: 0;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.add-test input:focus,
+.add-test select:focus,
+.add-test textarea:focus {
+  border-color: var(--g600);
+  box-shadow: 0 0 0 3px var(--g100);
+}
+
+.add-test textarea {
+  resize: vertical;
+  min-height: 82px;
+}
+
+.add-test input.error,
+.add-test select.error {
+  border-color: var(--a500);
+  box-shadow: 0 0 0 3px var(--a100);
+}
+
+.add-test .err {
+  color: #B45309;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Priority Segmented Control */
+.add-test .seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: #F2F4F0;
+  padding: 4px;
+  border-radius: 11px;
+}
+
+.add-test .seg button {
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.add-test .seg button.active.normal {
+  background: var(--g800);
+  color: #fff;
+  box-shadow: var(--sh);
+}
+
+.add-test .seg button.active.high {
+  background: var(--a100);
+  color: #92400E;
+  box-shadow: var(--sh);
+}
+
+.add-test .seg button.active.urgent {
+  background: var(--a500);
+  color: #1A1200;
+  box-shadow: var(--sh);
+}
+
+/* Quick Select Chips */
+.add-test .chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.add-test .chip {
+  padding: 5px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.add-test .chip:hover,
+.add-test .chip.on {
+  border-color: var(--g600);
+  background: var(--g50);
+  color: var(--g800);
+}
+
+.add-test .chip-amber:hover,
+.add-test .chip-amber.on {
+  border-color: var(--a500);
+  background: var(--a50);
+  color: #92400E;
+}
+
+/* Action Buttons */
+.add-test .actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.add-test .btn {
+  padding: 12px 18px;
+  border-radius: 11px;
+  font-weight: 800;
+  font-size: 14px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  flex: 1;
+  min-width: 140px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.add-test .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-test .btn-submit {
+  background: var(--g800);
+  color: #fff;
+}
+
+.add-test .btn-submit:hover:not(:disabled) {
+  background: var(--g900);
+}
+
+.add-test .btn-reset {
+  background: var(--a50);
+  border: 1px solid var(--a400);
+  color: #92400E;
+}
+
+.add-test .btn-reset:hover {
+  background: var(--a100);
+}
+
+/* Live Preview */
+.add-test .preview-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-test .preview .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F0F1EC;
+  font-size: 13.5px;
+}
+
+.add-test .preview .row:last-child {
+  border-bottom: 0;
+}
+
+.add-test .preview .row span:first-child {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.add-test .preview .row span:last-child {
+  font-weight: 700;
+  color: var(--text);
+  text-align: right;
+  word-break: break-word;
+}
+
+.add-test .pill {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.add-test .pill.normal {
+  background: var(--g100);
+  color: var(--g800);
+}
+
+.add-test .pill.high {
+  background: var(--a100);
+  color: #92400E;
+}
+
+.add-test .pill.urgent {
+  background: var(--a500);
+  color: #1A1200;
+}
+
+.add-test .preview-empty {
+  padding: 20px 14px;
+  border-radius: 12px;
+  background: var(--a50);
+  border: 1px dashed var(--a400);
+  color: #92400E;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Toast */
+.add-test .toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  background: var(--g900);
+  color: #fff;
+  border-left: 4px solid var(--a500);
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 100;
+  box-shadow: 0 8px 28px rgba(11, 61, 46, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .add-test .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .add-test .preview {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .add-test .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-test .card {
+    padding: 16px;
+  }
+
+  .add-test .head h2 {
+    font-size: 20px;
+  }
+
+  .add-test .btn {
+    min-width: 0;
+  }
+}

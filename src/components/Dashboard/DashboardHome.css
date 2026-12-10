@@ -1,0 +1,110 @@
+
+
+.dashboard-home{
+  --home-green-900:#0B3D2E; --home-green-800:#0F5C44; --home-green-600:#10B981;
+  --home-green-100:#D1FAE5; --home-green-50:#ECFDF5;
+  --home-amber-500:#F59E0B; --home-amber-400:#FBBF24; --home-amber-100:#FEF3C7; --home-amber-50:#FFFBEB;
+  --home-card:#FFFFFF; --home-text:#101828; --home-muted:#667085; --home-line:#E6E8E0;
+  --home-radius:16px; --home-shadow:0 2px 10px rgba(16,24,40,.06);
+  width:100%; min-width:0;
+  animation:homeFade .25s ease;
+}
+@keyframes homeFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---- Page head ---- */
+.dashboard-home .page-head{
+  display:flex; justify-content:space-between; gap:16px;
+  align-items:flex-start; flex-wrap:wrap; margin-bottom:18px;
+}
+.dashboard-home .page-head h1{font-size:26px; margin:0; line-height:1.15; letter-spacing:-.4px; color:var(--home-text)}
+.dashboard-home .page-head p{color:var(--home-muted); margin:6px 0 0; font-size:14px}
+.dashboard-home .head-actions{display:flex; gap:10px; flex-wrap:wrap}
+.dashboard-home .btn{padding:10px 16px; border-radius:11px; font-weight:700; font-size:14px; border:0; cursor:pointer; font-family:inherit; transition:transform .15s ease, filter .15s ease}
+.dashboard-home .btn:hover{transform:translateY(-1px); filter:brightness(1.03)}
+.dashboard-home .btn-amber{background:var(--home-amber-500); color:#1A1200}
+.dashboard-home .btn-amber:hover{background:var(--home-amber-400)}
+.dashboard-home .btn-green{background:var(--home-green-900); color:#fff}
+
+/* ---- KPI grid (KpiCard lives inside) ---- */
+.dashboard-home .kpi-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:18px;
+}
+
+/* ---- Table ---- */
+.dashboard-home table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.dashboard-home thead.table-head { background: var(--home-green-900); border-bottom: 2px solid var(--home-amber-500); }
+.dashboard-home th {
+  text-align: left;
+  color: #FFFFFF;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  padding: 12px 10px;
+  white-space: nowrap;
+}
+.dashboard-home td { padding: 12px 10px; border-bottom: 1px solid #F0F1EC; vertical-align: middle; color: var(--home-text); }
+
+/* ---- 2-col grid ---- */
+
+.dashboard-home .grid-2{display:grid; grid-template-columns:1.6fr 1fr; gap:16px}
+
+/* ---- Card ---- */
+.dashboard-home .card{
+  background:var(--home-card); border:1px solid var(--home-line);
+  border-radius:var(--home-radius); padding:18px; box-shadow:var(--home-shadow); min-width:0;
+}
+.dashboard-home .card-head{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap}
+.dashboard-home .card-head h3{margin:0; font-size:16px; color:var(--home-text)}
+.dashboard-home .card-head p{margin:3px 0 0; color:var(--home-muted); font-size:12px}
+
+/* ---- Tabs ---- */
+.dashboard-home .tabs{display:flex; gap:6px; background:#F2F4F0; padding:4px; border-radius:10px}
+.dashboard-home .tabs button{padding:7px 12px; border-radius:8px; font-size:13px; font-weight:700; color:var(--home-muted); border:0; background:transparent; cursor:pointer; font-family:inherit}
+.dashboard-home .tabs button.active{background:#fff; color:var(--home-green-900); box-shadow:var(--home-shadow)}
+
+/* ---- Table ---- */
+.dashboard-home table{width:100%; border-collapse:collapse; font-size:13.5px}
+.dashboard-home th{text-align:left; color:var(--home-muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; padding:10px 8px; border-bottom:1px solid var(--home-line); white-space:nowrap}
+.dashboard-home td{padding:12px 8px; border-bottom:1px solid #F0F1EC; vertical-align:middle; color:var(--home-text)}
+.dashboard-home .patient{display:flex; align-items:center; gap:10px; font-weight:700; white-space:nowrap}
+.dashboard-home .p-avatar{width:34px; height:34px; border-radius:50%; background:var(--home-green-50); color:var(--home-green-800); display:grid; place-items:center; font-size:12px; font-weight:800; flex-shrink:0}
+
+/* ---- Status + Progress ---- */
+.dashboard-home .status{font-size:12px; font-weight:800; padding:5px 9px; border-radius:20px; white-space:nowrap}
+.dashboard-home .status.verified{background:var(--home-green-100); color:#027A48}
+.dashboard-home .status.pending{background:var(--home-amber-100); color:#92400E}
+.dashboard-home .status.progress{background:#E0EAFF; color:#3538CD}
+.dashboard-home .bar{height:7px; background:#EEF0EA; border-radius:20px; overflow:hidden; min-width:90px}
+.dashboard-home .bar i{display:block; height:100%; background:linear-gradient(90deg,var(--home-green-600),var(--home-amber-500)); border-radius:20px}
+
+/* ---- Donut + Legend + Alert ---- */
+.dashboard-home .donut{
+  width:150px; height:150px; border-radius:50%;
+  background:conic-gradient(var(--home-green-800) 0 42%, var(--home-amber-500) 42% 70%, #22C55E 70% 88%, #94A3B8 88% 100%);
+  display:grid; place-items:center; margin:10px auto;
+}
+.dashboard-home .donut div{width:92px; height:92px; background:#fff; border-radius:50%; display:grid; place-items:center; text-align:center}
+.dashboard-home .donut b{font-size:20px; display:block; line-height:1}
+.dashboard-home .donut span{font-size:11px; color:var(--home-muted)}
+.dashboard-home .legend{list-style:none; padding:0; margin:14px 0 0; display:grid; gap:8px; font-size:13px}
+.dashboard-home .legend li{display:flex; justify-content:space-between; gap:10px}
+.dashboard-home .dot{width:10px; height:10px; border-radius:50%; display:inline-block; margin-right:8px; vertical-align:middle}
+.dashboard-home .alert{display:flex; gap:10px; padding:12px; border-radius:12px; background:var(--home-amber-50); border:1px solid var(--home-amber-100); margin-top:12px; font-size:13px; color:var(--home-text)}
+
+/* ---- Responsive: Home only ---- */
+@media(max-width:1024px){
+  .dashboard-home .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .dashboard-home .grid-2{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .dashboard-home .page-head h1{font-size:22px}
+  .dashboard-home .card{padding:14px}
+  .dashboard-home table{font-size:12.5px}
+}
+@media(max-width:480px){
+  .dashboard-home .kpi-grid{grid-template-columns:1fr}
+  .dashboard-home .head-actions{width:100%}
+  .dashboard-home .head-actions .btn{flex:1; text-align:center}
+  .dashboard-home .card{overflow-x:auto}
+  .dashboard-home table{min-width:480px}
+}
