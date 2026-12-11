@@ -303,7 +303,7 @@ function InventoryForm() {
             </div>
           </div>
 
-          <div className="form-grid">
+          <div className="form-grid form-group">
             <input
           name="itemName"
           value={form.itemName}
@@ -353,7 +353,7 @@ function InventoryForm() {
             </div>
           </div>
 
-          <div className="form-grid">
+          <div className="form-grid form-group">
 
           <input
           name="supplierInfo.name"
@@ -387,7 +387,7 @@ function InventoryForm() {
         </div>
 
 
-            <div className="form-grid">
+            <div className="form-grid form-group">
                       <input
           name="minStockLevel"
           type="number"
